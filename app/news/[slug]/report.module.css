@@ -1,0 +1,92 @@
+.hero {
+  background: var(--warm-beige);
+  border-bottom: 4px solid var(--primary-orange);
+  padding: clamp(2rem, 5vw, 5rem) 1.25rem;
+}
+
+.heroInner {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.cover {
+  width: min(100%, 165px);
+  height: auto;
+  justify-self: center;
+  transform: rotate(2deg);
+  box-shadow: 3px 4px 0 #fff, 5px 6px 0 var(--accent-gold), 0 12px 28px color-mix(in srgb, var(--dark-blue) 20%, transparent);
+}
+
+.report blockquote {
+  background: var(--dark-blue);
+  border-color: var(--primary-orange);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.report blockquote p {
+  color: #fff;
+  font: normal clamp(1.35rem, 3vw, 1.85rem)/1.4 Georgia, serif;
+}
+
+.report blockquote footer {
+  color: var(--accent-gold);
+}
+
+.report figure {
+  background: color-mix(in srgb, var(--warm-beige) 45%, white);
+  border: 1px solid var(--warm-beige);
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.report figcaption {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.35;
+}
+
+.report figure strong {
+  font-size: 1.25rem;
+  color: var(--dark-blue);
+}
+
+.report figure [aria-hidden="true"] {
+  height: 0.65rem;
+  background-color: var(--warm-beige);
+}
+
+.report figure [aria-hidden="true"] > div {
+  background-color: var(--primary-orange);
+}
+
+.report a[href$=".pdf"] {
+  width: 100%;
+  justify-content: space-between;
+  border-radius: 0.75rem;
+  padding: 1.3rem 1.6rem;
+  background: var(--primary-orange);
+  color: white;
+  font-size: 1.2rem;
+}
+
+.report a[href$=".pdf"]::after {
+  content: "↗" / "";
+  color: currentColor;
+  font-size: 1.5rem;
+}
+
+.report a[href$=".pdf"]:is(:hover, :focus-visible) {
+  background: var(--primary-orange-hover);
+}
+
+@media (min-width: 51.25rem) {
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 17rem);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .cover {
+    width: 100%;
+  }
+}

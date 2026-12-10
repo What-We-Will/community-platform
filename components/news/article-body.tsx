@@ -114,6 +114,30 @@ export function ArticleBody({ sections }: { sections: ArticleSection[] }) {
           );
         }
 
+        if (section.type === "barChart") {
+          return (
+            <figure key={i} className="space-y-4 rounded-xl bg-warm-beige p-5 sm:p-6">
+              <figcaption className="font-semibold text-dark-blue">
+                {section.caption}
+              </figcaption>
+              <ul className="space-y-3">
+                {section.rows.map(({ label, percent }) => (
+                  <li key={label}>
+                    <div className="flex items-end justify-between gap-3 text-sm">
+                      <span>{label}</span>
+                      <strong className="tabular-nums">{percent}%</strong>
+                    </div>
+                    <div aria-hidden="true" className="mt-1.5 h-2 rounded-full bg-dark-blue/10">
+                      <div className="h-full rounded-full bg-dark-blue" style={{ width: `${percent}%` }} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-muted-foreground">Source: {section.source}</p>
+            </figure>
+          );
+        }
+
         if (section.type === "button") {
           return (
             <div key={i} className="flex justify-center py-2">

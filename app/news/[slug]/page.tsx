@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import styles from "./report.module.css";
 import { ArrowLeft, Calendar, Tag, User } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { LandingNav } from "@/components/landing/landing-nav";
@@ -99,47 +101,60 @@ export default async function ArticlePage({
       />
       <LandingNav user={user ?? undefined} />
 
-      <main className="flex-1">
+      <main className={article.reportCover ? `flex-1 ${styles.report}` : "flex-1"}>
         {/* Article header */}
-        <div className="border-b border-border/40 bg-muted/30 px-4 py-14 md:py-20">
-          <div className="mx-auto max-w-3xl">
-            <Link
-              href="/news"
-              className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary-orange"
-            >
-              <ArrowLeft className="size-4" />
-              Back to News
-            </Link>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <span
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${categoryColor}`}
+        <header className={article.reportCover ? styles.hero : "border-b border-border/40 bg-muted/30 px-4 py-14 md:py-20"}>
+          <div className={article.reportCover ? styles.heroInner : "mx-auto max-w-3xl"}>
+            <div>
+              <Link
+                href="/news"
+                className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary-orange"
               >
-                <Tag className="size-3" />
-                {article.category}
-              </span>
-              <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                <Calendar className="size-3" />
-                {article.date}
-              </span>
+                <ArrowLeft className="size-4" />
+                Back to News
+              </Link>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <span
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${categoryColor}`}
+                >
+                  <Tag className="size-3" />
+                  {article.category}
+                </span>
+                <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                  <Calendar className="size-3" />
+                  {article.date}
+                </span>
+              </div>
+
+              <h1 className="mt-4 font-bebas text-4xl leading-tight tracking-wide text-dark-blue sm:text-5xl md:text-6xl">
+                {article.title}
+              </h1>
+
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+                {article.excerpt}
+              </p>
+
+              <div className="mt-6 flex items-center gap-2 border-t border-border/40 pt-6">
+                <span className="flex size-8 items-center justify-center rounded-full bg-muted">
+                  <User className="size-4 text-muted-foreground" />
+                </span>
+                <span className="text-sm text-muted-foreground">{article.author}</span>
+              </div>
             </div>
-
-            <h1 className="mt-4 font-bebas text-4xl leading-tight tracking-wide text-dark-blue sm:text-5xl md:text-6xl">
-              {article.title}
-            </h1>
-
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              {article.excerpt}
-            </p>
-
-            <div className="mt-6 flex items-center gap-2 border-t border-border/40 pt-6">
-              <span className="flex size-8 items-center justify-center rounded-full bg-muted">
-                <User className="size-4 text-muted-foreground" />
-              </span>
-              <span className="text-sm text-muted-foreground">{article.author}</span>
-            </div>
+            {article.reportCover && (
+              <Image
+                className={styles.cover}
+                src={article.reportCover.src}
+                alt={article.reportCover.alt}
+                width={619}
+                height={800}
+                sizes="(min-width: 820px) 270px, 165px"
+                preload
+              />
+            )}
           </div>
-        </div>
+        </header>
 
         {/* Article body */}
         <div className="px-4 py-12 md:py-16">
