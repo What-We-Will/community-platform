@@ -9,6 +9,7 @@ export type Article = {
   category: string;
   author: string;
   featured?: boolean;
+  reportCover?: { src: string; alt: string };
   body?: ArticleSection[];
 };
 
@@ -28,6 +29,12 @@ export type ArticleSection =
   | { type: "pullquote"; text: string; attribution?: string }
   | { type: "list"; items: ListItem[] }
   | { type: "sublist"; items: ListItem[] }
+  | {
+      type: "barChart";
+      caption: string;
+      rows: { label: string; percent: number }[];
+      source: string;
+    }
   | { type: "button"; label: string; href: string }
   | {
       type: "image";
@@ -39,6 +46,89 @@ export type ArticleSection =
 
 export const ARTICLES: Article[] = [
   {
+    slug: "tech-workers-speak-out",
+    title: "Tech Workers Speak Out on AI, From Tighter Deadlines to the Job Search",
+    excerpt:
+      "In a new survey from What We Will and TechEquity, 78% of employed respondents said AI had increased their stress at work. Job seekers described a different pressure: getting a résumé past an automated screen.",
+    date: "December 10, 2026",
+    datePublished: "2026-12-10",
+    category: "Research",
+    author: "WWW Editorial Team",
+    featured: true,
+    reportCover: {
+      src: "/reports/tech-workers-speak-out-cover.webp",
+      alt: "Cover of Tech Workers Speak Out, featuring tech workers and a data center",
+    },
+    body: [
+      {
+        type: "paragraph",
+        text: "What We Will and TechEquity have released “Tech Workers Speak Out: Anxious and Overworked in the Age of AI.” The people who build and use these tools described how AI is changing the time they get to finish a project, the work their colleagues must do to check it, and what happens when they apply for their next job.",
+      },
+      {
+        type: "paragraph",
+        text: "Members of our Participatory Action Research Working Group who had experienced unemployment led the study with TechEquity’s labor team. Between May and September 2026, we surveyed 373 U.S.-based tech workers and interviewed 30 of them. Participants volunteered through worker networks, Slack communities and social media. The percentages below describe the people who answered the survey.",
+      },
+      { type: "heading", text: "AI sped up drafting and gave reviewers more work" },
+      {
+        type: "paragraph",
+        text: "Workers described using AI to draft documents faster than senior colleagues could review them. David, a team lead interviewed under a pseudonym, said colleagues sent him rough drafts expecting him to catch the mistakes.",
+      },
+      {
+        type: "pullquote",
+        text: "“AI has made it so much easier to fall into that pattern of treating others on your team like a review crutch.”",
+        attribution: "David, Tech Workers Speak Out, p. 12",
+      },
+      {
+        type: "barChart",
+        caption: "Changes employed respondents attributed to AI",
+        rows: [
+          { label: "More stress at work", percent: 78 },
+          { label: "Shorter project timelines", percent: 71 },
+          { label: "Heavier workload", percent: 59 },
+        ],
+        source: "Tech Workers Speak Out, p. 3",
+      },
+      {
+        type: "paragraph",
+        text: "Employers were also measuring how often people used AI.",
+      },
+      {
+        type: "barChart",
+        caption: "How employed respondents experienced AI at work",
+        rows: [
+          { label: "Said AI significantly changed how work gets done", percent: 64 },
+          { label: "Said their employer tracked their use of AI tools", percent: 54 },
+        ],
+        source: "Tech Workers Speak Out, p. 10",
+      },
+      { type: "heading", text: "A job search could take months" },
+      {
+        type: "paragraph",
+        text: "Among respondents who were out of work, 81% said they had encountered AI screening or automated résumé rejection. Even getting an interview often left applicants in limbo. More than half of surveyed job seekers said an employer stopped responding after at least one interview.",
+      },
+      {
+        type: "barChart",
+        caption: "Experiences reported by respondents on the job market",
+        rows: [
+          { label: "Encountered fake or “ghost” job postings", percent: 77 },
+          { label: "Heard nothing after at least one interview", percent: 55 },
+          { label: "Went through a hiring process lasting months", percent: 50 },
+        ],
+        source: "Tech Workers Speak Out, p. 4",
+      },
+      {
+        type: "paragraph",
+        text: "Long searches took a financial toll. Among out-of-work respondents, 66% said they had drawn down their savings significantly. The report calls for a stronger safety net for workers between jobs.",
+      },
+      { type: "heading", text: "Organizing for a say in how AI is used" },
+      {
+        type: "paragraph",
+        text: "Sixty-four percent of respondents felt they could not question management’s decisions about AI. Yet 63% said they were more motivated to organize than they had been in 2023. The report describes what acting together can accomplish. At Meta, workers petitioned against a plan to monitor their AI use to train internal tools. They won a pause in the program. What We Will and TechEquity are calling for workers to have the right to negotiate those decisions together.",
+      },
+      { type: "button", label: "Read the full report", href: "/reports/tech-workers-speak-out.pdf" },
+    ],
+  },
+  {
     slug: "layoffs-accelerate-oracle-severance",
     title: "Layoffs Accelerate: Support Oracle Workers Fighting for a Fair Severance!",
     excerpt:
@@ -47,7 +137,6 @@ export const ARTICLES: Article[] = [
     datePublished: "2026-04-29",
     category: "Community",
     author: "WWW Editorial Team",
-    featured: true,
     body: layoffsAccelerateOracleSeveranceBody,
   },
   {
