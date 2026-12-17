@@ -29,6 +29,17 @@ export function LandingNav({ user }: { user?: User | null }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProgramsOpen, setIsProgramsOpen] = useState(false);
 
+  function goToOurMission() {
+    setIsMobileMenuOpen(false);
+    if (window.location.pathname !== "/about-us") return;
+    // Wait until the mobile menu has closed so the hero is not shifted under the nav.
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        document.getElementById("our-mission")?.scrollIntoView();
+      });
+    });
+  }
+
   return (
     <header className="sticky top-0 z-50 border-b border-border/40 bg-white">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4">
@@ -58,6 +69,13 @@ export function LandingNav({ user }: { user?: User | null }) {
                 <ChevronDown className="size-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
               </Link>
               <div className="invisible absolute left-0 top-full mt-1 w-44 rounded-md border border-border/60 bg-white py-1 shadow-md opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <Link
+                  href="/about-us#our-mission"
+                  className="block px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary-orange/5 hover:text-primary-orange"
+                  onClick={goToOurMission}
+                >
+                  Our Mission
+                </Link>
                 <Link
                   href="/about-us#workers-collective"
                   className="block px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary-orange/5 hover:text-primary-orange"
@@ -209,6 +227,13 @@ export function LandingNav({ user }: { user?: User | null }) {
               onClick={() => setIsMobileMenuOpen(false)}
             >
               About Us
+            </Link>
+            <Link
+              href="/about-us#our-mission"
+              className="text-sm font-medium text-primary-orange/80 transition-colors hover:text-primary-orange"
+              onClick={goToOurMission}
+            >
+              └ Our Mission
             </Link>
             <Link
               href="/about-us#workers-collective"

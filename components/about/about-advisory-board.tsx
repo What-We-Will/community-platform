@@ -62,15 +62,15 @@ function AdvisorCard({
   barClass: string;
 }) {
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
+    <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
       <div
         className={`h-2 shrink-0 rounded-t-xl ${barClass}`}
         aria-hidden
       />
 
-      <div className="flex min-h-0 flex-1 flex-col p-4">
-        <h3 className="font-semibold text-foreground">{name}</h3>
-        <p className="mt-1 text-sm text-muted-foreground">{affiliation}</p>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col p-4">
+        <h3 className="break-words font-semibold text-foreground">{name}</h3>
+        <p className="mt-1 break-words text-sm text-muted-foreground">{affiliation}</p>
       </div>
     </article>
   );

@@ -254,7 +254,7 @@ function TeamCard({
   imagePosition?: string;
 }) {
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
+    <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
       {image && (
         <div className="relative w-full shrink-0 overflow-hidden" style={{ height: "160px" }}>
           <Image
@@ -267,9 +267,9 @@ function TeamCard({
           />
         </div>
       )}
-      <div className="flex min-h-0 flex-1 flex-col p-4">
-        <h3 className="font-semibold text-foreground">{name}</h3>
-        <p className="mt-1 text-sm font-medium text-primary-orange">{role}</p>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col p-4">
+        <h3 className="break-words font-semibold text-foreground">{name}</h3>
+        <p className="mt-1 break-words text-sm font-medium text-primary-orange">{role}</p>
         {bio && (
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {bio}
@@ -282,7 +282,7 @@ function TeamCard({
 
 function TeamGrid({ members, showBio = true }: { members: TeamMember[]; showBio?: boolean }) {
   return (
-    <ul className="mt-4 grid grid-cols-3 gap-4 lg:grid-cols-4">
+    <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {members.map((member) => (
         <li key={member.name} className="h-full">
           <TeamCard
