@@ -18,7 +18,7 @@ export function OurMission() {
             >
               Layoff Resource Guide
             </Link>{" "}
-            and attend an Orientation or one-on-one supportcall.
+            and attend an Orientation or one-on-one support call.
           </span>
         </p>
       </div>
