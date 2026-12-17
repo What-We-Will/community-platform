@@ -47,7 +47,7 @@ const ADVISORY_BOARD = [
   {
     name: "Daniel Buk",
     affiliation:
-      "Co-Founder, policy advisor, and labor researcher with CODE-CWA. Tech Workers Coalition and Circuit Breakers organizer. Formerly: Elizabeth Warren staffer, Media Matters researcher",
+      "Co-Founder, policy advisor, and labor researcher with CODE-CWA. Tech Workers Coalition and Circuit Breakers organizer. Formerly: Elizabeth Warren team, Media Matters researcher",
     barClass: "bg-primary-orange",
   },
 ];
