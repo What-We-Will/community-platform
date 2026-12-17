@@ -175,7 +175,7 @@ const CORE_TEAM: TeamMember[] = [
   },
   {
     name: "AT",
-    role: "Policy, Fundraising, International Worker Solidarity Organizing",
+    role: "Fundraising Lead, International Worker Solidarity Organizing",
     bio: "",
     profile: {
       name: "Aarushi",
