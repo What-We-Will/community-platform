@@ -1,0 +1,139 @@
+import { corePrograms, navProgramLinks } from "./programs";
+import { programPages, programPath } from "./program-pages";
+
+describe("program pages", () => {
+  it("lists the four orientation programs in the Our Programs menu", () => {
+    expect(navProgramLinks.map((link) => link.label)).toEqual([
+      "Community Job Support",
+      "Layoff Support & Organizing",
+      "Participatory Action Research",
+      "Policy Advocacy & Public Education",
+    ]);
+  });
+
+  it("nests the layoff guide and mass call under Layoff Support & Organizing", () => {
+    const layoff = navProgramLinks.find((link) => link.label === "Layoff Support & Organizing");
+    expect(layoff?.children?.map((link) => link.label)).toEqual([
+      "Layoff Resource Guide",
+      "Mass Call",
+    ]);
+  });
+
+  it("points each program page at an existing front-page program", () => {
+    for (const page of programPages) {
+      const program = corePrograms.find((item) => item.id === page.coreProgramId);
+      expect(program?.pageHref).toBe(programPath(page));
+      expect(page.leadImage?.src.startsWith("/images/programs/")).toBe(true);
+    }
+  });
+
+  it("lists Community Job Support programming as a schedule with a time for each row", () => {
+    const page = programPages.find((item) => item.slug === "community-job-support");
+    const programming = page?.sections.find((section) => section.heading === "Schedule");
+
+    expect(programming?.schedule?.map((row) => row.name)).toEqual([
+      "Daily Standups",
+      "Job Search Support Program",
+      "Co-Working Sessions",
+      "Skillshare Workshops & Book Club",
+      "Mixers and Game Nights",
+    ]);
+    expect(programming?.schedule?.every((row) => typeof row.time === "string")).toBe(true);
+    expect(
+      programming?.schedule
+        ?.filter((row) => row.link)
+        .map((row) => row.link?.href),
+    ).toEqual([
+      "https://tinyurl.com/calendarWWW",
+      "https://tinyurl.com/calendarWWW",
+      "https://tinyurl.com/calendarWWW",
+    ]);
+    expect(page?.skillshareVideos?.map((video) => video.title)).toEqual([
+      "Using Local AI for Resume and Job Search in 2026",
+      "Careful Coding with AI",
+    ]);
+  });
+
+  it("embeds the Tech Equity policy paper on Participatory Action Research", () => {
+    const page = programPages.find((item) => item.slug === "participatory-action-research");
+
+    expect(page?.sections.some((section) => section.heading === "The research")).toBe(false);
+    expect(page?.documentEmbed).toEqual({
+      src: "/reports/tech-workers-speak-out.pdf",
+      title: "Tech Workers Speak Out: Anxious and Overworked in the Age of AI",
+    });
+  });
+
+  it("lists resource links on Layoff Support", () => {
+    const page = programPages.find((item) => item.slug === "layoff-support");
+    const campaigns = page?.sections.find((section) => section.heading === "Resource Links");
+
+    expect(campaigns?.scheduleColumns?.time).toBe("Date");
+    expect(campaigns?.scheduleColumns?.extra).toEqual([
+      "Company Resource Guide",
+      "Event Program",
+    ]);
+    expect(campaigns?.schedule?.map((row) => {
+      const guide = row.extra?.[0];
+      return typeof guide === "string" ? guide : guide?.href ?? "";
+    })).toEqual([
+      "",
+      "https://movement.wwwrise.org/WWW%20Oracle%20Layoff%20Resource%20Guide.pdf",
+      "https://movement.wwwrise.org/WWW%20Meta%20Layoff%20Resource%20Guide.pdf",
+      "https://movement.wwwrise.org/Microsoft%20VEO%20Resource%20Guide.pdf",
+    ]);
+    expect(page?.slidesHeading).toBe("Meta Solidarity Videos");
+    expect(page?.slidesNote).toBe(
+      "From Cory Doctorow, Simone Robutti (Tech Workers Coalition), Karen Ripley (Labor Tech Research Network), Tim Newman (Tech Equity), Alphabet Workers Union organizer, and others",
+    );
+    expect(page?.slidesVideo?.youtubeId).toBe("WbQeZ1Ued4Y");
+    expect(page?.resourceEmbed?.heading).toBe(
+      "Oracle Collective Severance Negotiation Campaign",
+    );
+    expect(page?.resourceEmbed?.pdfSrc).toBe(
+      "https://movement.wwwrise.org/WWW%20Oracle%20Layoff%20Resource%20Guide.pdf",
+    );
+    expect(page?.resourceEmbed?.article.href).toBe(
+      "https://time.com/article/2026/04/30/oracle-layoffs-ai-tech-jobs/",
+    );
+    expect(campaigns?.schedule?.map((row) => row.name)).toEqual([
+      "Amazon & Washington Post",
+      "Oracle",
+      "Meta",
+      "Microsoft",
+    ]);
+    expect(campaigns?.schedule?.map((row) => row.time)).toEqual([
+      "Feb.\u00a022",
+      "Apr.\u00a011",
+      "May\u00a021",
+      "Nov.\u00a022\nDec.\u00a07",
+    ]);
+    expect(campaigns?.schedule?.map((row) => {
+      const eventProgram = row.extra?.[1];
+      return typeof eventProgram === "string" ? eventProgram : eventProgram?.href;
+    })).toEqual([
+      "https://movement.wwwrise.org/amazonWapo",
+      "https://movement.wwwrise.org/oracle",
+      "https://movement.wwwrise.org/meta",
+      "https://movement.wwwrise.org",
+    ]);
+    expect(page?.agendaImage?.src).toBe("/images/programs/layoff-event-agenda.jpg");
+    expect(page?.slidesEmbed?.src).toBe(
+      "https://www.canva.com/design/DAHKTaDseLk/C3b2eES-IKhvfsY_pJgMDQ/view?embed",
+    );
+    expect(page?.intro?.[2]).toBe(
+      "In 2026, we've brought together 1500+ workers during mass layoffs at Amazon, Washington Post, Oracle, Meta, and Microsoft. Here are some of the resources we provided:",
+    );
+    expect(page?.closingNote).toMatch(/Theory of Change/);
+    expect(page?.closingHighlight).toBe("fight A.I. job displacement");
+    expect(page?.videoBandHeading).toBe(
+      "Video from Our Launch Event (Mass Call, Feb. 22)",
+    );
+    expect(page?.skillshareVideos).toEqual([
+      {
+        title: "Mass Call: Amazon and Tech Worker Coalition and Washington Post Tech Guild",
+        youtubeId: "rY3DtTztFgQ",
+      },
+    ]);
+  });
+});

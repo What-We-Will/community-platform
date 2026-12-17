@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { ARTICLES } from "@/lib/news";
+import { programPages, programPath } from "@/lib/program-pages";
 import { getServerSiteUrl } from "@/lib/utils/get-site-url";
 
 const PUBLIC_ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
@@ -8,6 +9,11 @@ const PUBLIC_ROUTES: { path: string; priority: number; changeFrequency: Metadata
   { path: "/news", priority: 0.9, changeFrequency: "weekly" },
   { path: "/our-platform", priority: 0.8, changeFrequency: "monthly" },
   { path: "/programs/no-robo-bosses", priority: 0.8, changeFrequency: "monthly" },
+  ...programPages.map((page) => ({
+    path: programPath(page),
+    priority: 0.8 as const,
+    changeFrequency: "monthly" as const,
+  })),
   { path: "/share-your-story", priority: 0.7, changeFrequency: "monthly" },
   { path: "/social", priority: 0.5, changeFrequency: "monthly" },
 ];

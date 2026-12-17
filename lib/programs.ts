@@ -1,3 +1,5 @@
+import { programPages, programPath } from "@/lib/program-pages";
+
 export type ProgramIconKey =
   | "heartHandshake"
   | "handshake"
@@ -25,6 +27,7 @@ export type Program = {
   icon: ProgramIconKey;
   highlights: string[];
   campaigns?: ProgramCampaign[];
+  pageHref?: string;
   barClass: string;
   textClass: string;
   iconClass: string;
@@ -38,7 +41,8 @@ export const corePrograms: Program[] = [
     tagline:
       "Legal and healthcare referrals, community resource channels, and collective bargaining",
     summary:
-      "We've brought together 1500+ workers in 2026 during mass layoffs at Amazon, Washington Post, Oracle, Meta, and Microsoft. Here are some of the resources we've provided to workers in our first year:",
+      "In 2026, we've brought together 1500+ workers during mass layoffs at Amazon, Washington Post, Oracle, Meta, and Microsoft. Here are some of the resources we provided:",
+    pageHref: "/programs/layoff-support",
     icon: "heartHandshake",
     highlights: [
       "Secure channels to reconnect with colleagues after a layoff",
@@ -59,13 +63,13 @@ export const corePrograms: Program[] = [
     tagline: "Daily standups, Job Search support groups, Skillshare workshops, and daily Coworking sessions",
     summary:
       "We run daily programming for unemployed workers to provide space for mutual aid and community-building.",
+    pageHref: "/programs/community-job-support",
     icon: "handshake",
     highlights: [
       "Peer support groups, unemployment resources, and job search support. Games and fun events.",
       "Career transition guidance, workers' rights workshops",
       "Project-based learning and mentorship connections",
       "Community job referrals and mutual aid network",
-      "We piloted the first 'basic income' program in the world to address AI displacement, supporting workers who have been directly displaced by AI with $1000/month for 12 months during their career transitions",
 
       "Skillshares on local and open source AI development, small fine-tuned language models, and open source projects to build alternative, human-centered technology",
     ],
@@ -84,6 +88,7 @@ export const corePrograms: Program[] = [
       label: "Our Publication",
       href: "https://techequity.us/2026/12/07/tech-workers-speak-out/",
     },
+    pageHref: "/programs/participatory-action-research",
     icon: "handHelping",
     highlights: [
       "Participatory action research with TechEquity on the experiences and concerns of AI-displaced workers",
@@ -104,6 +109,7 @@ export const corePrograms: Program[] = [
     tagline: "Worker Storytelling, Media Training, Op-Ed Workshops, and Public Events",
     summary:
       "We spend a limited time on broad policy research before gaining 501(c)4 status, and support coalitions in CA and NY to win stronger layoff protections, expanded unemployment insurance, portable benefits, and worker voice in AI governance.",
+    pageHref: "/programs/policy-advocacy",
     icon: "handFist",
     highlights: [
       "We engage in policy research and public education workshops to inform workers about their rights and the broader AI policy landscape",
@@ -136,15 +142,22 @@ export const corePrograms: Program[] = [
   },
 ];
 
-export const navProgramLinks = [
-  {
-    label: "Mass Call",
-    href: "https://movement.wwwrise.org",
-    external: true as const,
-  },
+const layoffSupportLinks = [
   {
     label: "Layoff Resource Guide",
     href: "/resources/layoff-guide",
     external: false as const,
   },
+  {
+    label: "Mass Call",
+    href: "https://movement.wwwrise.org",
+    external: true as const,
+  },
 ];
+
+export const navProgramLinks = programPages.map((page) => ({
+  label: page.navLabel,
+  href: programPath(page),
+  external: false as const,
+  children: page.slug === "layoff-support" ? layoffSupportLinks : undefined,
+}));

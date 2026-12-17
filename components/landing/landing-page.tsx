@@ -26,6 +26,21 @@ export function LandingPage({ user }: { user?: User | null }) {
             <LandingPress />
           </div>
         </section>
+        <div className="bg-accent-gold px-4 py-4 text-center">
+          <p className="mx-auto max-w-5xl text-lg font-medium leading-relaxed text-black sm:text-xl">
+            Join our Bi-weekly{" "}
+            <a
+              href="https://us02web.zoom.us/meeting/register/jII1PeSRTsWRNonINt9LXQ"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-orange"
+            >
+              Orientation Meeting
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>{" "}
+            for Interested New Members
+          </p>
+        </div>
         <LandingFutureWeDemand />
         <LandingCtaBlock />
       </main>

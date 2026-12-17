@@ -176,6 +176,17 @@ export function Programs() {
                         </ul>
                       )}
 
+                      {program.pageHref && (
+                        <Link
+                          href={program.pageHref}
+                          className="inline-flex items-center gap-1 text-sm font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-orange"
+                        >
+                          Learn more
+                          <span className="sr-only"> about {program.title}</span>
+                          <ArrowRight className="size-3.5" aria-hidden />
+                        </Link>
+                      )}
+
                       {program.campaigns && program.campaigns.length > 0 && (
                         <div>
                           <h3 className="font-bebas text-lg tracking-wide text-dark-blue uppercase md:text-xl">

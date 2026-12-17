@@ -44,7 +44,7 @@ export function AboutOrientation() {
             asChild
           >
             <a
-              href="https://zoom.us/meeting/register/rWk9cYVuRWudwcfWsN_Y2w"
+              href="https://us02web.zoom.us/meeting/register/jII1PeSRTsWRNonINt9LXQ"
               target="_blank"
               rel="noopener noreferrer"
             >

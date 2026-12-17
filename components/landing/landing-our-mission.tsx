@@ -1,10 +1,28 @@
+import Link from "next/link";
+
 export function OurMission() {
   return (
     <section
       id="mission"
-      className="scroll-mt-20 bg-dark-blue px-4 py-16 text-white md:py-24"
+      className="scroll-mt-20 bg-dark-blue text-white"
     >
-      <div className="mx-auto max-w-5xl">
+      <div className="bg-accent-gold px-4 py-4 text-center text-dark-blue">
+        <p className="mx-auto max-w-5xl text-base font-medium leading-relaxed sm:text-lg">
+          Are you recently unemployed?{" "}
+          <span className="font-bold">You don&apos;t have to face this alone.</span>
+          <span className="block">
+            Read our{" "}
+            <Link
+              href="/resources/layoff-guide"
+              className="font-bold text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-orange"
+            >
+              Layoff Resource Guide
+            </Link>{" "}
+            and book a one-on-one support call with our organizers.
+          </span>
+        </p>
+      </div>
+      <div className="mx-auto max-w-5xl px-4 py-16 md:py-24">
         <h2 className="text-center mx-auto max-w-3xl text-3xl font-sans font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl">
           Our mission is to <span className="text-primary-orange">center humans</span>{" "}in the future of work
         </h2>

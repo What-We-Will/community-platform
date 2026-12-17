@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { navProgramLinks } from "@/lib/programs";
+import { ProgramMenu } from "@/components/landing/program-menu";
 import { DEFAULT_SITE_URL, getSiteUrl } from "@/lib/utils/get-site-url";
 
 const DONATE_URL =
@@ -91,30 +91,10 @@ export function LandingNav({ user }: { user?: User | null }) {
                 className="flex items-center gap-1 text-sm font-medium text-foreground transition-colors hover:text-primary-orange"
               >
                 Our Programs
-                <ChevronDown className="size-3.5 transition-transform duration-200 group-hover:rotate-180" />
+                <ChevronDown className="size-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
               </Link>
-              <div className="invisible absolute left-0 top-full mt-1 w-56 rounded-md border border-border/60 bg-white py-1 shadow-md opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100">
-                {navProgramLinks.map((item) =>
-                  item.external ? (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary-orange/5 hover:text-primary-orange"
-                    >
-                      {item.label}
-                    </a>
-                  ) : (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="block px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary-orange/5 hover:text-primary-orange"
-                    >
-                      {item.label}
-                    </Link>
-                  ),
-                )}
+              <div className="invisible absolute left-0 top-full mt-1 w-72 rounded-md border border-border/60 bg-white py-1 shadow-md opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <ProgramMenu variant="desktop" />
               </div>
             </div>
 
@@ -220,7 +200,7 @@ export function LandingNav({ user }: { user?: User | null }) {
       {/* Mobile menu */}
       {isMobileMenuOpen && (
         <div className="border-t border-border/40 bg-white px-4 md:hidden">
-          <nav className="ml-auto flex w-44 flex-col gap-2 py-3 text-right">
+          <nav className="ml-auto flex w-72 max-w-full flex-col gap-2 py-3 text-right">
             <Link
               href="/about-us"
               className="text-sm font-medium text-foreground transition-colors hover:text-primary-orange"
@@ -254,37 +234,13 @@ export function LandingNav({ user }: { user?: User | null }) {
               />
             </button>
             {isProgramsOpen && (
-              <>
-                {navProgramLinks.map((item) =>
-                  item.external ? (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-medium text-primary-orange/80 transition-colors hover:text-primary-orange"
-                      onClick={() => {
-                        setIsMobileMenuOpen(false);
-                        setIsProgramsOpen(false);
-                      }}
-                    >
-                      └ {item.label}
-                    </a>
-                  ) : (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="text-sm font-medium text-primary-orange/80 transition-colors hover:text-primary-orange"
-                      onClick={() => {
-                        setIsMobileMenuOpen(false);
-                        setIsProgramsOpen(false);
-                      }}
-                    >
-                      └ {item.label}
-                    </Link>
-                  ),
-                )}
-              </>
+              <ProgramMenu
+                variant="mobile"
+                onNavigate={() => {
+                  setIsMobileMenuOpen(false);
+                  setIsProgramsOpen(false);
+                }}
+              />
             )}
 
             <Link
