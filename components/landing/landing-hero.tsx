@@ -54,13 +54,27 @@ export function LandingHero() {
             rapid technological change to <strong>build collective power </strong>
             and win <strong>shared prosperity</strong>.
           </p>
-          <div className="mt-6 flex justify-center md:justify-start">
+          <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
             <Button
               size="lg"
               className="rounded-lg bg-primary-orange px-8 text-base font-semibold text-white shadow-md hover:bg-primary-orange-hover"
               asChild
             >
               <a href="#newsletter">Join the Community</a>
+            </Button>
+            <Button
+              size="lg"
+              className="rounded-lg bg-accent-green px-8 text-base font-semibold text-white shadow-md hover:bg-accent-green/90"
+              asChild
+            >
+              <a
+                href="https://us02web.zoom.us/meeting/register/jII1PeSRTsWRNonINt9LXQ"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Attend an Orientation
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </Button>
           </div>
         </div>

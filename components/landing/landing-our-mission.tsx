@@ -8,7 +8,7 @@ export function OurMission() {
     >
       <div className="bg-accent-gold px-4 py-4 text-center text-dark-blue">
         <p className="mx-auto max-w-5xl text-base font-medium leading-relaxed sm:text-lg">
-          Are you recently unemployed?{" "}
+          Are you currently unemployed?{" "}
           <span className="font-bold">You don&apos;t have to face this alone.</span>
           <span className="block">
             Read our{" "}
