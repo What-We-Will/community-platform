@@ -171,11 +171,6 @@ const CORE_TEAM: TeamMember[] = [
     bio: "",
   },
   {
-    name: "AS",
-    role: "Product Manager / Layoff Crisis Support",
-    bio: "",
-  },
-  {
     name: "AT",
     role: "Policy, Fundraising, International Worker Solidarity Organizing",
     bio: "",
@@ -238,6 +233,11 @@ const CORE_TEAM: TeamMember[] = [
   {
     name: "SS",
     role: "Lead Organizer - Community Job Support",
+    bio: "",
+  },
+  {
+    name: "TH",
+    role: "Product Lead for Engineering Platform, Layoff Support & Policy, Advisor: Oracle worker organizer",
     bio: "",
   },
   {

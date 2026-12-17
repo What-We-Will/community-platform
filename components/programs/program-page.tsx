@@ -504,7 +504,7 @@ export function ProgramPageView({
               <PdfViewer
                 href={page.documentEmbed.src}
                 title={page.documentEmbed.title}
-                className="-mx-4 h-[48rem] w-[calc(100%+2rem)] border border-border bg-white md:mx-0 md:w-full md:rounded-lg"
+                className="relative left-1/2 h-[48rem] w-screen -translate-x-1/2 border-y border-border bg-white"
               />
             )}
 
