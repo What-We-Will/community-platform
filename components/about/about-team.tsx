@@ -210,7 +210,7 @@ const CORE_TEAM: TeamMember[] = [
   },
   {
     name: "KC",
-    role: "Lead Organizer - Layoff Crisis Support / Organizing & Policy",
+    role: "Co-founder, Interim Board, Advisor: Organizing & Policy",
     bio: "",
   },
   {
@@ -220,7 +220,7 @@ const CORE_TEAM: TeamMember[] = [
   },
   {
     name: "MM",
-    role: "Lead Organizer & Technologist / Layoff Crisis Support",
+    role: "Lead Organizer / Technologist - Organizing & Layoff Support",
     bio: "",
   },
   {
@@ -302,7 +302,7 @@ export function AboutTeam() {
   return (
     <section className="border-t bg-white px-4 py-16 md:py-24">
       <div className="mx-auto max-w-6xl space-y-16">
-        <div>
+        <div id="workers-collective" className="scroll-mt-24">
           <h2 className="font-bebas text-3xl text-dark-blue sm:text-4xl md:text-5xl">
             Workers Collective
           </h2>

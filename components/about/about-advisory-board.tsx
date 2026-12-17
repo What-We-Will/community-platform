@@ -6,7 +6,7 @@ const ADVISORY_BOARD = [
   },
   {
     name: "Michelle B.",
-    affiliation: "Co-Founder/Organizer, Oracle Workers Collective (What We Will), former Oracle worker",
+    affiliation: "Co-Founder of Oracle Workers Collective (What We Will), former Oracle worker",
     barClass: "bg-accent-blue",
   },
   {
@@ -31,11 +31,23 @@ const ADVISORY_BOARD = [
   },
   {
     name: "Samia Lemfadli",
-    affiliation: "Founder/CEO, Change Food for Good, NY workforce development expert",
+    affiliation: "Founder/CEO, Change Food for Good, NYC workforce development expert",
     barClass: "bg-accent-blue",
   },{
     name: "Andrew Stettner",
     affiliation: "Former (founding) advisor, while Senior Director of Economic Security at National Employment Law Project",
+    barClass: "bg-primary-orange",
+  },
+  {
+    name: "Kaitlin Cort",
+    affiliation:
+      "Co-Founder & Interim Board Chair, 20+ years of experience in immigrant labor organizing, former Executive Director of the NY State Assembly Asian Pacific American Task Force.",
+    barClass: "bg-dark-blue",
+  },
+  {
+    name: "Daniel Buk",
+    affiliation:
+      "Co-Founder, policy advisor, and labor researcher with CODE-CWA. Tech Workers Coalition and Circuit Breakers organizer. Formerly: Elizabeth Warren staffer, Media Matters researcher.",
     barClass: "bg-primary-orange",
   },
 ];

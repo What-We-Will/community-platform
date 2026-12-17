@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { LandingNav } from "@/components/landing/landing-nav";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { AboutHero } from "@/components/about/about-hero";
+import { AboutOrientation } from "@/components/about/about-orientation";
 import { AboutOrganization } from "@/components/about/about-organization";
 import { AboutTeam } from "@/components/about/about-team";
 import { AboutAdvisoryBoard } from "@/components/about/about-advisory-board";
@@ -27,6 +28,7 @@ export default async function AboutPage() {
       <LandingNav user={user ?? undefined} />
       <main className="flex-1">
         <AboutHero />
+        <AboutOrientation />
         <AboutOrganization />
         <AboutTeam />
         {/* <AboutVolunteers /> */}

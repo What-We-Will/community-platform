@@ -10,6 +10,25 @@ export type PressItem = {
 
 export const PRESS_ITEMS: PressItem[] = [
   {
+    id: "guardian-ai-boom-layoffs",
+    publisher: "The Guardian",
+    title: "They were laid off in the AI boom. But they’re still betting on tech",
+    url: "https://www.theguardian.com/technology/2026/dec/16/ai-boom-laid-off-tech-workers",
+    date: "December 16, 2026",
+    logoSrc: "/images/press/the-guardian.svg",
+    logoAlt: "The Guardian",
+  },
+  {
+    id: "blood-in-the-machine-majority",
+    publisher: "Blood in the Machine",
+    title:
+      "Tech workers say AI is increasing their workload and stress levels, not reducing them. It’s making them want to organize.",
+    url: "https://www.bloodinthemachine.com/p/a-majority-of-tech-workers-say-ai",
+    date: "December 9, 2026",
+    logoSrc: "/images/press/blood-in-the-machine.svg",
+    logoAlt: "Blood in the Machine",
+  },
+  {
     id: "time",
     publisher: "TIME",
     title:

@@ -21,6 +21,34 @@ const programIcons = {
   handFist: HandFist,
 } satisfies Record<ProgramIconKey, ComponentType<{ className?: string }>>;
 
+function ProgramSummary({
+  summary,
+  link,
+}: {
+  summary: string;
+  link?: { label: string; href: string };
+}) {
+  if (!link) return summary;
+  const index = summary.indexOf(link.label);
+  if (index < 0) return summary;
+
+  return (
+    <>
+      {summary.slice(0, index)}
+      <Link
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-orange"
+      >
+        {link.label}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </Link>
+      {summary.slice(index + link.label.length)}
+    </>
+  );
+}
+
 function indexFromHash(hash: string): number | null {
   const id = hash.replace(/^#/, "");
   if (!id.startsWith("program-")) return null;
@@ -48,12 +76,11 @@ export function Programs() {
           What We Do
         </p>
         <h2 className="text-center font-bebas text-5xl text-dark-blue md:text-6xl">
-          Our Core Programs
+          Our Programs
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground md:text-lg">
-          We organize workers displaced by AI through immediate crisis support,
-          career transition resources, and collective action—building power from
-          the ground up.
+          We organize workers displaced by AI through layoff crisis support,
+          career transition resources, collective action, and policy research.
         </p>
 
         <div className="mt-12 flex flex-col">
@@ -124,7 +151,10 @@ export function Programs() {
                       )}
                     >
                       <p className="text-base leading-relaxed text-foreground md:text-lg">
-                        {program.summary}
+                        <ProgramSummary
+                          summary={program.summary}
+                          link={program.summaryLink}
+                        />
                       </p>
                     </div>
 

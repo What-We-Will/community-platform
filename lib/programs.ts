@@ -11,11 +11,17 @@ export type ProgramCampaign = {
   href?: string;
 };
 
+export type ProgramSummaryLink = {
+  label: string;
+  href: string;
+};
+
 export type Program = {
   id: string;
   title: string;
   tagline: string;
   summary: string;
+  summaryLink?: ProgramSummaryLink;
   icon: ProgramIconKey;
   highlights: string[];
   campaigns?: ProgramCampaign[];
@@ -28,18 +34,19 @@ export type Program = {
 export const corePrograms: Program[] = [
   {
     id: "crisis-support",
-    title: "Crisis Layoff Support",
-    tagline: "Rapid response in the first 48 hours after layoff",
+    title: "Layoff Support & Worker Organizing",
+    tagline:
+      "Legal and healthcare referrals, community resource channels, and collective bargaining",
     summary:
-      "When workers are laid off, we provide immediate, worker-centered support so no one navigates the challenges alone.",
+      "We've brought together 1500+ workers in 2026 during mass layoffs at Amazon, Washington Post, Oracle, Meta, and Microsoft. Here are some of the resources we've provided to workers in our first year:",
     icon: "heartHandshake",
     highlights: [
-      "Secure, anonymous platform to reconnect with colleagues",
+      "Secure channels to reconnect with colleagues after a layoff",
       "Referrals to legal, immigration, and healthcare resources",
-      "Plain-language guidance on severance, benefits, and negotiation",
-      "Peer support and mutual aid during the shock period",
-      "Aggregate severance data to identify unfair or discriminatory practices",
-      "Support strategic media storytelling and collective action",
+      "Workshops on severance negotiation, unemployment benefits navigation, COBRA / Medicare / marketplace  health insurance plans, WARN Act & OWBPA rights",
+      "Peer support and mutual aid, with access to financial assistance during your job transition through the AI Dividend / AI Commons Project with the Fund for Guaranteed Income",
+      "Fight information asymmetry by collectively aggregating OWBPA and severance data to identify unfair or discriminatory practices",
+      "Organize strategic media storytelling and collective bargaining with solidarity and support from other worker groups",
     ],
     barClass: "bg-primary-orange",
     textClass: "text-white",
@@ -48,19 +55,19 @@ export const corePrograms: Program[] = [
   },
   {
     id: "workforce-development",
-    title: "Workforce Development",
-    tagline: "Reimagining the tech ecosystem for displaced workers",
+    title: "Community Job Search",
+    tagline: "Daily standups, Job Search support groups, Skillshare workshops, and daily Coworking sessions",
     summary:
-      "Connecting laid-off workers and aspiring junior workers through project-based learning, mentorship, and pathways into civic tech, cooperatives, and new careers.",
+      "We run daily programming for unemployed workers to provide space for mutual aid and community-building.",
     icon: "handshake",
     highlights: [
-      "Peer support groups, unemployment resources, and job search support",
-      "Project-based learning and mentorship connections",
-      "First guaranteed income pilot supporting workers displaced by A.I. with $1000/month for 12 months",
-      "Community job referrals and mutual aid network",
-      "Training on local and open source AI development, small fine-tuned language models, for worker power",
+      "Peer support groups, unemployment resources, and job search support. Games and fun events.",
       "Career transition guidance, workers' rights workshops",
-      "Advocacy for increased public funding for AI-displaced workers",
+      "Project-based learning and mentorship connections",
+      "Community job referrals and mutual aid network",
+      "We piloted the first 'basic income' program in the world to address AI displacement, supporting workers who have been directly displaced by AI with $1000/month for 12 months during their career transitions",
+
+      "Skillshares on local and open source AI development, small fine-tuned language models, and open source projects to build alternative, human-centered technology",
     ],
     barClass: "bg-accent-gold",
     textClass: "text-dark-blue",
@@ -69,17 +76,22 @@ export const corePrograms: Program[] = [
   },
   {
     id: "media-research",
-    title: "Media & Research",
-    tagline: "Political education, storytelling, and participatory research",
+    title: "Participatory Research & Media",
+    tagline: "Nothing about us without us. Policy research led by directly impacted workers.",
     summary:
-      "We document the impact of AI on work through participatory action research, publish worker stories, and build political consciousness through curriculum and events.",
+      "We document the impact of AI on workers through participatory action research, publish worker stories, and organize public education events. See Our Publication interviewing 370+ workers in collaboration with Tech Equity in December 2026.",
+    summaryLink: {
+      label: "Our Publication",
+      href: "https://techequity.us/2026/12/07/tech-workers-speak-out/",
+    },
     icon: "handHelping",
     highlights: [
       "Participatory action research with TechEquity on the experiences and concerns of AI-displaced workers",
       "Weekly newsletter with layoff tracking and job market analysis",
       "Thought leadership: long-form interviews with organizers, academics, and policy experts",
       "Short-form media: layoff diaries, AI myths exposed, know-your-rights in 60 seconds",
-      "Curriculum on labor law, tech labor history, civic tech, and organizing fundamentals",
+      "Developing workers' rights curriculum on labor law and history, AI policy, civic tech, and organizing fundamentals for workers displaced by AI",
+      "Informing our advocacy efforts in 2026 and 2027 with data and stories from workers displaced by AI",
     ],
     barClass: "bg-accent-blue",
     textClass: "text-white",
@@ -88,34 +100,33 @@ export const corePrograms: Program[] = [
   },
   {
     id: "advocacy",
-    title: "Policy Research & Organizing",
-    tagline: "From participatory action research to coalition wins",
+    title: "Policy Advocacy & Public Education",
+    tagline: "Worker Storytelling, Media Training, Op-Ed Workshops, and Public Events",
     summary:
-      "Direct services build our organizing base. We spend a limited time on broad policy research while awaiting 501(c)4 status, and support coalitions in CA and NY to win stronger layoff protections, expanded unemployment insurance, portable benefits, and worker voice in AI governance.",
+      "We spend a limited time on broad policy research before gaining 501(c)4 status, and support coalitions in CA and NY to win stronger layoff protections, expanded unemployment insurance, portable benefits, and worker voice in AI governance.",
     icon: "handFist",
     highlights: [
-      "We've launched the sovereign wealth fund / basic income pilot for A.I.-displaced workers (mydividend.ai)",
+      "We engage in policy research and public education workshops to inform workers about their rights and the broader AI policy landscape",
+      "Worker storytelling workshops, media training, and op-ed writing to share our experiences with coalition partners and the public",
       "Exploring various policy models for redistributive income stabilization, AI legislation, strengthened WARN notification and unemployment insurance",
-      "Coalition-building and worker storytelling",
-      "Portable benefits and 32-hour work week: a worker-centered AI New Deal for shared prosperity",
-      "Worker voice in technology governance, centering humans",
+      "Coalition-building with allied labor orgs, to build a broader U.S. and international movement against unregulated AI, mass unemployment and fight for a stronger social safety net",
     ],
     campaigns: [
       {
         title: "No Robo Bosses Act",
         location: "California",
-        status: "Revised bill expected April 2026",
+        status: "We joined the California Labor Federation and Tech Equity for a Lobby Day in Sacramento, and shared worker stories with legislators, as part of this winning campaign that passed into law in 2026.",
         href: "/programs/no-robo-bosses",
       },
       {
-        title: "Workforce Stabilization Act",
+        title: "Unemployment Insurance Coalition",
         location: "New York",
-        status: "Pending — S1854A / A5429",
+        status: "Supporting the slate of bills  and the omnibus bill in 2027 to strengthen the social safety net, as part of the NY UI Coalition",
       },
       {
-        title: "AI Workforce Impact Transparency Act",
-        location: "New York",
-        status: "Introduced Jan. 2026 — S8928",
+        title: "Stability and Opportunity for Workers Act",
+        location: "Federal",
+        status: "2027 focus - Led by the National Employment Law Project and other coalition orgs",
       },
     ],
     barClass: "bg-accent-green",
