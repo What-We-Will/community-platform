@@ -39,7 +39,7 @@ const ADVISORY_BOARD = [
     barClass: "bg-primary-orange",
   },
   {
-    name: "Kaitlin Cort",
+    name: "Kaitlin C.",
     affiliation:
       "Co-Founder & Interim Board Chair, 20+ years of experience in immigrant labor organizing, former Executive Director of the NY State Assembly Asian Pacific American Task Force",
     barClass: "bg-dark-blue",
