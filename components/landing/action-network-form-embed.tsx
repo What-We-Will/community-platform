@@ -111,7 +111,7 @@ export function ActionNetworkFormEmbed({
               id="newsletter-first-name"
               type="text"
               autoComplete="given-name"
-              placeholder="First name (optional)"
+              placeholder="First name"
               className={inputClass}
               value={firstName}
               onChange={(e) => {
@@ -129,7 +129,7 @@ export function ActionNetworkFormEmbed({
               id="newsletter-last-name"
               type="text"
               autoComplete="family-name"
-              placeholder="Last name (optional)"
+              placeholder="Last name"
               className={inputClass}
               value={lastName}
               onChange={(e) => {
@@ -165,7 +165,7 @@ export function ActionNetworkFormEmbed({
               id="newsletter-zip"
               type="text"
               autoComplete="postal-code"
-              placeholder="Zip (optional)"
+              placeholder="Zip"
               className={inputClass}
               value={zipCode}
               onChange={(e) => {
@@ -179,9 +179,9 @@ export function ActionNetworkFormEmbed({
         <button
           type="submit"
           disabled={isSubmitting}
-          className={`inline-flex h-11 w-full items-center justify-center rounded-lg bg-white px-8 text-sm font-semibold text-dark-blue shadow-md hover:bg-warm-beige active:shadow-md disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:bg-white disabled:hover:shadow-md sm:w-auto sm:min-w-[10rem] ${darkInteractive}`}
+          className={`inline-flex h-11 w-full items-center justify-center rounded-lg bg-accent-gold px-8 text-sm font-semibold text-dark-blue shadow-md hover:bg-accent-gold/90 active:shadow-md disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:bg-accent-gold disabled:hover:shadow-md ${darkInteractive}`}
         >
-          {isSubmitting ? "Subscribing…" : "Subscribe"}
+          {isSubmitting ? "Subscribing…" : "1. Subscribe for Updates"}
         </button>
         {statusMessage}
       </form>
@@ -199,7 +199,7 @@ export function ActionNetworkFormEmbed({
             id="newsletter-first-name"
             type="text"
             autoComplete="given-name"
-            placeholder="First name (optional)"
+            placeholder="First name"
             className={inputClass}
             value={firstName}
             onChange={(e) => {
@@ -217,7 +217,7 @@ export function ActionNetworkFormEmbed({
             id="newsletter-last-name"
             type="text"
             autoComplete="family-name"
-            placeholder="Last name (optional)"
+            placeholder="Last name"
             className={inputClass}
             value={lastName}
             onChange={(e) => {
@@ -255,7 +255,7 @@ export function ActionNetworkFormEmbed({
             id="newsletter-zip"
             type="text"
             autoComplete="postal-code"
-            placeholder="Zip (optional)"
+            placeholder="Zip"
             className={inputClass}
             value={zipCode}
             onChange={(e) => {

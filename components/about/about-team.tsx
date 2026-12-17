@@ -8,6 +8,7 @@ type TeamMember = {
   bio: ReactNode;
   image?: string;
   imagePosition?: string;
+  href?: string;
 };
 
 const WORKING_GROUPS: TeamMember[] = [
@@ -28,6 +29,7 @@ const WORKING_GROUPS: TeamMember[] = [
   {
     name: "Organizing Working Group",
     role: "Layoff Crisis Support",
+    href: "/programs/layoff-support",
     bio: (
       <span className="text-xs">
         Join to learn organizing skills and movement strategy, support fellow workers facing layoffs, and fight alongside other organizations for worker power and dignity.
@@ -39,7 +41,7 @@ const WORKING_GROUPS: TeamMember[] = [
             href="https://movement.wwwrise.org/oracle"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover"
+            className="pointer-events-auto relative z-10 font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover"
           >
             Oracle workers
           </Link>
@@ -48,7 +50,7 @@ const WORKING_GROUPS: TeamMember[] = [
             href="https://www.techpolicy.press/tech-workers-are-fighting-against-silicon-valleys-ai-push"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover"
+            className="pointer-events-auto relative z-10 font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover"
           >
             Meta
           </Link>
@@ -60,6 +62,7 @@ const WORKING_GROUPS: TeamMember[] = [
   {
     name: "Community Job Support",
     role: "Job Search Councils & Daily Programming",
+    href: "/programs/community-job-support",
     bio: (
       <>
         Community-building, job search support and workshops, mutual aid, remote co-working, games, movies, and fun activities.
@@ -67,10 +70,10 @@ const WORKING_GROUPS: TeamMember[] = [
         <br />
         This is the heart of our community. If you&apos;re newly unemployed,{" "}
         <Link
-          href="https://slack.wwwrise.org"
+          href="https://join.slack.com/t/whatwewill/shared_invite/zt-44xzzsr3l-GKXfKkHPYjCb3iLqZMm4vQ"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover"
+          className="pointer-events-auto relative z-10 font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover"
         >
           join here
         </Link>
@@ -81,6 +84,7 @@ const WORKING_GROUPS: TeamMember[] = [
   {
     name: "Participatory Action Research Team",
     role: "Interviews & Publications",
+    href: "/programs/participatory-action-research",
     bio: (
       <>
         <span className="text-xs">
@@ -92,7 +96,7 @@ const WORKING_GROUPS: TeamMember[] = [
             href="https://techequity.us"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover"
+            className="pointer-events-auto relative z-10 font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover"
           >
             Tech Equity
           </Link>
@@ -104,6 +108,7 @@ const WORKING_GROUPS: TeamMember[] = [
   {
     name: "Advocacy Working Group",
     role: "Public Education & Policy Research",
+    href: "/programs/policy-advocacy",
     bio: (
       <span className="text-xs">
         Join this team to better understand laws and policy proposals that impact workers. Help create public education programs, worker storytelling and media trainings, and virtual events.
@@ -116,6 +121,7 @@ const WORKING_GROUPS: TeamMember[] = [
   {
     name: "Platform Engineering Team",
     role: "Worker-Owned Tech Cooperative",
+    href: "/our-platform",
     bio: (
       <>
         We build the tools and platforms that power our organization.
@@ -130,6 +136,7 @@ const WORKING_GROUPS: TeamMember[] = [
   {
     name: "Media & Digital Organizing",
     role: "Newsletter & Social Media",
+    href: "/programs/participatory-action-research",
     bio: (
       <>
         Inspire the Gen-Z, Millennial, and Gen-X workers facing layoffs and prolonged unemployment.
@@ -246,15 +253,30 @@ function TeamCard({
   bio,
   image,
   imagePosition,
+  href,
 }: {
   name: string;
   role: string;
   bio: ReactNode;
   image?: string;
   imagePosition?: string;
+  href?: string;
 }) {
   return (
-    <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
+    <article
+      className={`group relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition-colors hover:shadow-md ${
+        href
+          ? "cursor-pointer border-primary-orange/25 hover:border-primary-orange/50 hover:bg-primary-orange/[0.04]"
+          : "border-border"
+      }`}
+    >
+      {href && (
+        <Link
+          href={href}
+          aria-label={name}
+          className="absolute inset-0 z-0 rounded-xl focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-orange"
+        />
+      )}
       {image && (
         <div className="relative w-full shrink-0 overflow-hidden" style={{ height: "160px" }}>
           <Image
@@ -267,8 +289,14 @@ function TeamCard({
           />
         </div>
       )}
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col p-4">
-        <h3 className="break-words font-semibold text-foreground">{name}</h3>
+      <div className={`flex min-h-0 min-w-0 flex-1 flex-col p-4 ${href ? "pointer-events-none" : ""}`}>
+        <h3
+          className={`break-words font-semibold text-foreground ${
+            href ? "decoration-primary-orange/50 underline-offset-4 group-hover:underline" : ""
+          }`}
+        >
+          {name}
+        </h3>
         <p className="mt-1 break-words text-sm font-medium text-primary-orange">{role}</p>
         {bio && (
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -291,6 +319,7 @@ function TeamGrid({ members, showBio = true }: { members: TeamMember[]; showBio?
             bio={showBio ? member.bio : ""}
             image={member.image}
             imagePosition={member.imagePosition}
+            href={member.href}
           />
         </li>
       ))}
@@ -315,7 +344,7 @@ export function AboutTeam() {
               href="https://tinyurl.com/calendarwww"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover"
+              className="pointer-events-auto relative z-10 font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover"
             >
               All Hands
             </Link>{" "}
@@ -324,7 +353,7 @@ export function AboutTeam() {
               href="https://www.theselc.org/worker_selfdirected_nonprofits"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover"
+              className="pointer-events-auto relative z-10 font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover"
             >
               cooperative organization
             </Link>
