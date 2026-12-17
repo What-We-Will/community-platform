@@ -13,13 +13,7 @@ export function AboutHero() {
           We were formed in November 2025 and launched our first Mass Call on February 2026, with 500+ displaced workers, including laid off workers from Amazon and Washington Post.
         </p>
         <p className="mt-4 text-sm leading-relaxed text-white/80">
-          In 2026, we&apos;ve reached 1500+ workers through our programming and events. We are currently unfunded, and entirely volunteer-driven and grassroots, seeking support to hire full-time organizers.{" "}
-          We&apos;ve accomplished a lot together in one year with only individual donations, and zero sustaining grant funding.
-        </p>
-        <p className="mt-4 text-sm leading-relaxed">
-          <strong className="font-semibold text-white">
-            Be part of the mass movement <span className="underline">we will</span> build with your support.
-          </strong>
+          In 2026, we&apos;ve reached 1500+ workers through our programming and events.
         </p>
       </div>
     </section>

@@ -6,6 +6,7 @@ import { AboutOrientation } from "@/components/about/about-orientation";
 import { AboutOrganization } from "@/components/about/about-organization";
 import { AboutTeam } from "@/components/about/about-team";
 import { AboutAdvisoryBoard } from "@/components/about/about-advisory-board";
+import { AboutPartners } from "@/components/about/about-partners";
 
 import type { Metadata } from "next";
 import { canonicalPath } from "@/lib/seo";
@@ -33,6 +34,7 @@ export default async function AboutPage() {
         <AboutTeam />
         {/* <AboutVolunteers /> */}
         <AboutAdvisoryBoard />
+        <AboutPartners />
       </main>
       <LandingFooter />
     </div>

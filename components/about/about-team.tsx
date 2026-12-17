@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { LeadershipBioCard, type LeadershipProfile } from "@/components/about/leadership-bio-card";
+
 type TeamMember = {
   name: string;
   role: string;
@@ -9,6 +11,7 @@ type TeamMember = {
   image?: string;
   imagePosition?: string;
   href?: string;
+  profile?: LeadershipProfile;
 };
 
 const WORKING_GROUPS: TeamMember[] = [
@@ -174,6 +177,15 @@ const CORE_TEAM: TeamMember[] = [
     name: "AT",
     role: "Policy, Fundraising, International Worker Solidarity Organizing",
     bio: "",
+    profile: {
+      name: "Aarushi",
+      image: "/images/team/aarushi.jpg",
+      imagePosition: "object-[center_22%]",
+      paragraphs: [
+        "Aarushi is a fundraising and international solidarity lead at What We Will, working on projects to consolidate findings from past tech worker movements to build better strategies, to build sustainable fundraising strategies, to improve internal governance and to develop ways to strengthen international worker solidarity. She also supports policy research, advocacy and technology. A data scientist, policy analyst and AI expert by training, Aarushi brings six years of experience in research, engineering and programming across nonprofit, private, public and multilateral sectors in more than 10 countries. As senior engineer and product manager, she led the development of machine learning algorithms, enterprise data products and social programme chatbots to improve productivity and ease access to clean data. Most recently, she worked as a consultant with UNICEF to build social protection programmes and policies to support families and children in Kazakhstan, South Africa, Trinidad and Tobago, Bangladesh and Nigeria. As an organiser and program manager, she is currently working with several grassroots groups to promote community building and policy advocacy. This extensive network of relationships includes civic tech, labour, urban transit, housing, climate justice and basic income groups across the world.",
+        "Aarushi is interested in creating strong AI governance frameworks and exploring the impacts of emerging technologies and climate change on informal labour, gig workers, social protection and migration, as well as developing civic tech tools with responsible AI. In her free time, she loves catching up with the Premier and Champions' League games, playing football with friends, exploring diverse cuisines, riding public transit and hiking.",
+      ],
+    },
   },
   {
     name: "BB",
@@ -191,11 +203,6 @@ const CORE_TEAM: TeamMember[] = [
     bio: "",
   },
   {
-    name: "DM",
-    role: "Engineer / Community Job Support",
-    bio: "",
-  },
-  {
     name: "EO",
     role: "Lead Community Builder - Engineer / Job Search Council",
     bio: "",
@@ -207,12 +214,12 @@ const CORE_TEAM: TeamMember[] = [
   },
   {
     name: "KA",
-    role: "Co-founder, Designer / Media for Social Movements",
+    role: "Designer / Media for Social Movements (cofounder)",
     bio: "",
   },
   {
     name: "KC",
-    role: "Co-founder, Interim Board, Advisor: Organizing & Policy",
+    role: "Interim Board, Advisor: Organizing & Policy (cofounder)",
     bio: "",
   },
   {
@@ -224,6 +231,14 @@ const CORE_TEAM: TeamMember[] = [
     name: "MM",
     role: "Lead Organizer / Technologist - Organizing & Layoff Support",
     bio: "",
+    profile: {
+      name: "Mrsa",
+      image: "/images/team/mrsa.jpg",
+      paragraphs: [
+        "Mrsa is a long time tech worker and newly minted organizer in the fight against hyperscale data centers and tech worker labor organizing. She's worked in both big tech and small startups, helps educate organizations on what responsible AI usage and governance looks like, and researches small model, local AI use cases in an effort to help make decentralized AI more accessible.",
+        "In What We Will, Mrsa is the lead of the layoff crisis support and organizing working group. She led two support circles for Microsoft workers considering a VEO to help them understand their options and connect with other affected workers. She also assists with internal process debugging and facilitation on topics like adopting an internal AI policy. Outside of What We Will, she's working with global activists and folks in Tech Workers Coalition in a global solidarity campaign against big tech and data centers.",
+      ],
+    },
   },
   {
     name: "SJ",
@@ -237,14 +252,28 @@ const CORE_TEAM: TeamMember[] = [
   },
   {
     name: "TH",
-    role: "Product Lead for Engineering Platform, Layoff Support & Policy, Advisor: Oracle worker organizer",
+    role: "Product Lead for Engineering Platform, Layoff Support & Policy",
     bio: "",
+    profile: {
+      name: "Terry Hale",
+      image: "/images/team/terry-hale.jpg",
+      paragraphs: [
+        "Terry Hale leads the product working group for What We Will's platform. He was a senior product manager at Oracle NetSuite for six and a half years until his role was eliminated in an August 2025 layoff. Before that he worked in software development, advertising, marketing, sales and retail.",
+        "After the layoff, Terry started speaking publicly about Oracle and other companies pointing to AI to explain job cuts. He also wanted laid-off workers to have somewhere to go for help. His posts ended up bringing many of them into SuiteEscape, a private community that has helped grow to over 4,000 former Oracle employees. That community is what put him in contact with and led him to join, What We Will, to help reach others in tech who may find themselves in similar circumstances.",
+        "In his spare time, Terry likes building things, whether that's a project car, software or making music. He grew up in a small railroad town in northwest Oklahoma and now lives in Oklahoma City with his wife, daughter, three cats and dog.",
+      ],
+    },
   },
   {
     name: "TR",
     role: "Lead Organizer - Platform Engineering Team",
     bio: "",
-  }
+  },
+  {
+    name: "WL",
+    role: "Educational Lead, Curriculum Design",
+    bio: "",
+  },
 ];
 
 function TeamCard({
@@ -313,14 +342,18 @@ function TeamGrid({ members, showBio = true }: { members: TeamMember[]; showBio?
     <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {members.map((member) => (
         <li key={member.name} className="h-full">
-          <TeamCard
-            name={member.name}
-            role={member.role}
-            bio={showBio ? member.bio : ""}
-            image={member.image}
-            imagePosition={member.imagePosition}
-            href={member.href}
-          />
+          {member.profile ? (
+            <LeadershipBioCard initials={member.name} role={member.role} profile={member.profile} />
+          ) : (
+            <TeamCard
+              name={member.name}
+              role={member.role}
+              bio={showBio ? member.bio : ""}
+              image={member.image}
+              imagePosition={member.imagePosition}
+              href={member.href}
+            />
+          )}
         </li>
       ))}
     </ul>
