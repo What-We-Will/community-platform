@@ -136,7 +136,7 @@ const WORKING_GROUPS: TeamMember[] = [
   {
     name: "Media & Digital Organizing",
     role: "Newsletter & Social Media",
-    href: "/programs/participatory-action-research",
+    href: "/news",
     bio: (
       <>
         Inspire the Gen-Z, Millennial, and Gen-X workers facing layoffs and prolonged unemployment.
