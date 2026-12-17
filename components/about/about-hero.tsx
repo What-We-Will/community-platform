@@ -14,7 +14,7 @@ export function AboutHero() {
         </p>
         <p className="mt-4 text-sm leading-relaxed text-white/80">
           In 2026, we&apos;ve reached 1500+ workers through our programming and events. We are currently unfunded, and entirely volunteer-driven and grassroots, seeking support to hire full-time organizers.{" "}
-          We&apos;ve accomplished a lot together in one year with only individual donations, and zero grant funding.
+          We&apos;ve accomplished a lot together in one year with only individual donations, and zero sustaining grant funding.
         </p>
         <p className="mt-4 text-sm leading-relaxed">
           <strong className="font-semibold text-white">
