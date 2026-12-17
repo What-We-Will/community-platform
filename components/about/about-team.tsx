@@ -247,7 +247,7 @@ const CORE_TEAM: TeamMember[] = [
   },
   {
     name: "SS",
-    role: "Lead Organizer - Community Job Support",
+    role: "Lead Organizer - Community Job Support, Program Manager",
     bio: "",
   },
   {

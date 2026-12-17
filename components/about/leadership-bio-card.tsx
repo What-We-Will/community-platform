@@ -41,8 +41,8 @@ export function LeadershipBioCard({
           <span className="sr-only">Open biography</span>
         </button>
       </DialogTrigger>
-      <DialogContent className="flex max-h-[calc(100svh-1.25rem)] w-[calc(100%-1.25rem)] flex-col gap-0 overflow-hidden p-0 sm:max-h-[min(40rem,calc(100dvh-2rem))] sm:max-w-xl">
-        <div className="flex shrink-0 items-center gap-4 px-5 pt-5 pr-12">
+      <DialogContent className="flex max-h-[min(48rem,calc(100svh-8rem))] w-[min(30rem,calc(100%-2rem))] max-w-[30rem] flex-col gap-0 overflow-hidden p-0 sm:w-[min(30rem,calc(100%-8rem))] sm:max-w-[30rem] [&_[data-slot=dialog-close]]:top-6 [&_[data-slot=dialog-close]]:right-6">
+        <div className="flex shrink-0 items-center gap-5 px-10 pt-10 pr-16 sm:px-12 sm:pt-12">
           <div className="relative size-20 shrink-0 overflow-hidden rounded-lg bg-muted sm:size-28">
             <Image
               src={profile.image}
@@ -56,13 +56,15 @@ export function LeadershipBioCard({
             <DialogTitle className="text-xl text-dark-blue">{profile.name}</DialogTitle>
           </DialogHeader>
         </div>
-        <p className="shrink-0 px-5 pt-3 text-sm font-medium text-pretty text-primary-orange">{role}</p>
+        <p className="shrink-0 px-10 pt-5 text-sm font-medium text-pretty text-primary-orange sm:px-12 sm:pt-6">{role}</p>
         <DialogDescription className="sr-only">Biography of {profile.name}</DialogDescription>
-        <div className="mt-4 min-h-0 overflow-y-auto overscroll-contain px-5 pb-5">
-          <div className="space-y-4 text-sm leading-relaxed text-pretty text-muted-foreground">
-            {profile.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+        <div className="mt-6 flex min-h-0 flex-1 flex-col px-10 pb-12 sm:px-12 sm:pb-16">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border">
+            <div className="space-y-4 pb-2 text-sm leading-relaxed text-pretty text-muted-foreground">
+              {profile.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
           </div>
         </div>
       </DialogContent>

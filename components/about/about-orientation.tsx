@@ -37,10 +37,10 @@ export function AboutOrientation() {
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </p>
-        <div className="mt-6">
+        <div className="mt-6 flex justify-center">
           <Button
             size="lg"
-            className="h-auto w-full min-w-0 shrink whitespace-normal rounded-lg bg-primary-orange px-8 py-3 text-center text-base font-semibold text-white shadow-md hover:bg-primary-orange-hover"
+            className="h-auto w-fit max-w-full min-w-0 shrink whitespace-normal rounded-lg bg-primary-orange px-8 py-3 text-center text-base font-semibold text-white shadow-md hover:bg-primary-orange-hover"
             asChild
           >
             <a

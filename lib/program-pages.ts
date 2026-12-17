@@ -25,6 +25,7 @@ export type ProgramSlideSection = {
   paragraphs?: string[];
   infoLink?: { before: string; href: string };
   image?: ProgramImage;
+  instagramReel?: { permalink: string; title: string };
 };
 
 export type ProgramVideo = {
@@ -271,6 +272,10 @@ export const programPages: ProgramPage[] = [
           "SB 947 — No Robo Bosses Act of 2026. Stops employers from relying solely on automated systems to fire or discipline workers and requires human oversight. Already endorsed. Now law.",
           "Lobby Day with California Labor Federation & Tech Equity.",
         ],
+        instagramReel: {
+          permalink: "https://www.instagram.com/www_rise/reel/DWXMycXE_Nj/",
+          title: "No Robo Bosses Act explainer from What We Will on Instagram",
+        },
       },
       {
         heading: "Federal Policy 2027",

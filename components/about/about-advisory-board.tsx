@@ -69,7 +69,7 @@ const ADVISORY_BOARD = [
   {
     name: "Kaitlin C.",
     affiliation:
-      "Co-Founder & Interim Board Chair, 20+ years of experience in immigrant labor organizing, former Executive Director of the NY State Assembly Asian Pacific American Task Force",
+      "Co-Founder, leading the Interim Board, 20+ years of experience in immigrant labor organizing, former Executive Director of the NY State Assembly Asian Pacific American Task Force",
   },
   {
     name: "Daniel Buk",

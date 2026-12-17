@@ -6,6 +6,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingNav } from "@/components/landing/landing-nav";
 import { Button } from "@/components/ui/button";
+import { InstagramReel } from "@/components/programs/instagram-reel";
 import { YouTubeEmbed } from "@/components/programs/youtube-embed";
 import { PdfViewer } from "@/components/shared/pdf-viewer";
 import { corePrograms, type ProgramCampaign } from "@/lib/programs";
@@ -397,6 +398,12 @@ function ProgramSection({ section }: { section: ProgramSlideSection }) {
           ))}
         </ul>
       )}
+      {section.instagramReel && (
+        <InstagramReel
+          permalink={section.instagramReel.permalink}
+          title={section.instagramReel.title}
+        />
+      )}
       {section.paragraphs?.map((paragraph) => (
         <p key={paragraph} className="mt-4 text-base leading-relaxed">
           {paragraph}
@@ -459,6 +466,10 @@ export function ProgramPageView({
     : -1;
   const leadingSections = aiCommonsIndex === -1 ? page.sections : page.sections.slice(0, aiCommonsIndex);
   const trailingSections = aiCommonsIndex === -1 ? [] : page.sections.slice(aiCommonsIndex);
+  const showTeamWork =
+    program.highlights.length > 0 &&
+    page.slug !== "layoff-support" &&
+    !page.sections.some((section) => section.heading === "AI Commons Program");
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -504,7 +515,7 @@ export function ProgramPageView({
               <PdfViewer
                 href={page.documentEmbed.src}
                 title={page.documentEmbed.title}
-                className="relative left-1/2 h-[48rem] w-screen -translate-x-1/2 border-y border-border bg-white"
+                className="aspect-[612/792] h-auto w-full rounded-lg border border-border bg-white"
               />
             )}
 
@@ -559,9 +570,7 @@ export function ProgramPageView({
               <ProgramSection key={section.heading} section={section} />
             ))}
 
-            {program.highlights.length > 0 &&
-              page.slug !== "layoff-support" &&
-              !page.sections.some((section) => section.heading === "AI Commons Program") && (
+            {showTeamWork && (
               <WeProvideBlock heading="Our Team's Work" items={program.highlights} />
             )}
 

@@ -136,4 +136,14 @@ describe("program pages", () => {
       },
     ]);
   });
+
+  it("embeds the No Robo Bosses Instagram reel on the policy page", () => {
+    const page = programPages.find((item) => item.slug === "policy-advocacy");
+    const california = page?.sections.find((section) => section.heading === "2026 California Policy Priorities");
+
+    expect(california?.instagramReel).toEqual({
+      permalink: "https://www.instagram.com/www_rise/reel/DWXMycXE_Nj/",
+      title: "No Robo Bosses Act explainer from What We Will on Instagram",
+    });
+  });
 });
