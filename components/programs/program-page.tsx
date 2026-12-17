@@ -163,9 +163,40 @@ function ScheduleTable({
   columns?: { name: string; time: string; extra?: string[] };
 }) {
   const extraColumns = columns.extra ?? [];
+  const stackOnMobile = extraColumns.length > 0;
 
   return (
-    <div className="mt-4 overflow-x-auto rounded-lg border border-border">
+    <>
+      {stackOnMobile && (
+        <div className="mt-4 space-y-3 md:hidden">
+          {rows.map((row) => (
+            <article key={row.name} className="rounded-lg border border-border bg-white p-4">
+              <h3 className="text-base font-medium text-dark-blue">{row.name}</h3>
+              <dl className="mt-3 space-y-3 text-sm">
+                <div>
+                  <dt className="font-semibold text-dark-blue">{columns.time}</dt>
+                  <dd className="mt-0.5 whitespace-pre-line text-foreground">
+                    <ScheduleTime row={row} />
+                  </dd>
+                </div>
+                {extraColumns.map((label, extraIndex) => {
+                  const cell = row.extra?.[extraIndex];
+                  if (!cell) return null;
+                  return (
+                    <div key={label}>
+                      <dt className="font-semibold text-dark-blue">{label}</dt>
+                      <dd className="mt-0.5 text-foreground">
+                        <ScheduleCell cell={cell} />
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </article>
+          ))}
+        </div>
+      )}
+    <div className={`mt-4 overflow-x-auto rounded-lg border border-border ${stackOnMobile ? "hidden md:block" : ""}`}>
       <table aria-labelledby={labelledBy} className="w-full border-collapse text-left text-sm sm:text-base">
         <thead>
           <tr className="bg-dark-blue text-white">
@@ -204,6 +235,7 @@ function ScheduleTable({
         </tbody>
       </table>
     </div>
+    </>
   );
 }
 
@@ -232,7 +264,7 @@ function ActiveCampaigns({ campaigns }: { campaigns: ProgramCampaign[] }) {
   return (
     <div>
       <h2 className="font-bebas text-3xl text-dark-blue sm:text-4xl">Active campaigns</h2>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+      <div className="mt-4 grid gap-3 md:grid-cols-3">
         {campaigns.map((campaign) => {
           const inner = (
             <>

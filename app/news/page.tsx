@@ -9,7 +9,7 @@ import { canonicalPath } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "News & Updates",
   description:
-    "Stay up to date with the latest from What We Will — organizing wins, policy updates, resources, and stories from workers on the front lines.",
+    "Stay up to date with the latest from What We Will: organizing wins, policy updates, resources, and stories from workers on the front lines.",
   alternates: canonicalPath("/news"),
 };
 

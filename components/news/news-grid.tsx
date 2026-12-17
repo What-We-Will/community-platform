@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Calendar, Tag } from "lucide-react";
 import { ARTICLES, type Article } from "@/lib/news";
+import { InstagramEmbed } from "@/components/news/instagram-embed";
 import { NewsAchievements } from "@/components/news/news-achievements";
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -109,6 +110,7 @@ export function NewsGrid() {
   return (
     <section className="border-t bg-white px-4 py-12 md:py-16">
       <div className="mx-auto max-w-6xl space-y-8">
+        <InstagramEmbed />
         {/* Achievements highlights */}
         <NewsAchievements />
 

@@ -9,6 +9,10 @@ export function NewsHero() {
           Stay up to date with the latest from our community — organizing wins,
           policy updates, resources, and stories from workers on the front lines.
         </p>
+        <p className="mt-3 text-sm leading-relaxed text-white/75">
+          NOTE: Our Action Network newsletters and blog will be synced to this page in an
+          upcoming update.
+        </p>
       </div>
     </section>
   );

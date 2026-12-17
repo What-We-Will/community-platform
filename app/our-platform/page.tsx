@@ -111,6 +111,24 @@ export default async function OurPlatformPage() {
               We build community and infrastructure for those looking for work, navigating a crisis,
               learning new skills, and organizing with others.
             </p>
+            <div className="mt-4 space-y-4 text-base leading-relaxed">
+              <p>
+                We are incorporated as a worker cooperative in New York state, as well as a 501(c)3,
+                seeking 501(c)4 status in California. As we grow, we aim to build movement tools for allied
+                organizations and civic tech. We believe that laid-off workers can build alternatives to
+                the Big Tech companies we&apos;ve been displaced from, in ways that protect the rights of
+                users. We are also experimenting with local AI models that can be trained and controlled
+                by workers, to augment and not replace our work. Our goal in 2027 is to provide workshops
+                on practical AI Governance and digital security strategies for allied nonprofits and
+                grassroots movement organizations.
+              </p>
+              <p>
+                Our Layoff Crisis Support platform is in progress, providing ways for workers to connect
+                after a layoff, and fight information asymmetry between employers and laid-off workers, by
+                securely sharing severance and OWBPA information to detect discrimination, and gain access
+                to legal resources and volunteer-facilitated organizing channels.
+              </p>
+            </div>
             <div className="mt-6 flex justify-center">
               <Button
                 size="lg"
