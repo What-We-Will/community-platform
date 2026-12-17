@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     ".claude/**",
     // Auto-generated output (not source):
     "coverage/**",
+    // Vendored pdf.js worker. The viewer still serves it from /pdf.worker.min.mjs.
+    "public/pdf.worker.min.mjs",
   ]),
   {
     // data-ph-capture-attribute-* values bypass autocapture masking by design,
