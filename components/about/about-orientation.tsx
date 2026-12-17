@@ -1,3 +1,6 @@
+import { PdfViewer } from "@/components/shared/pdf-viewer";
+import { Button } from "@/components/ui/button";
+
 const SLIDES_HREF =
   "/reports/Orientation%20Slides%20-%20Updated%2012.16.2026.pdf";
 
@@ -12,11 +15,13 @@ export function AboutOrientation() {
           id="orientation-heading"
           className="font-bebas text-3xl text-dark-blue sm:text-4xl md:text-5xl"
         >
-          Building a Movement of Workers Against A.I. Displacement
+          Building a Movement of Workers
+          <br />
+          Against A.I. Displacement
         </h2>
         <div className="mt-8 overflow-hidden rounded-lg border border-border bg-background">
-          <iframe
-            src={`${SLIDES_HREF}#view=Fit`}
+          <PdfViewer
+            href={SLIDES_HREF}
             title="Member-Led Worker Center slides, updated December 16, 2026"
             className="h-screen w-full border-0"
           />
@@ -28,10 +33,26 @@ export function AboutOrientation() {
             rel="noopener noreferrer"
             className="font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-orange"
           >
-            Open the orientation slides
+            Open our Orientation slides
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </p>
+        <div className="mt-6 flex justify-center">
+          <Button
+            size="lg"
+            className="h-auto whitespace-normal rounded-lg bg-primary-orange px-8 py-3 text-center text-base font-semibold text-white shadow-md hover:bg-primary-orange-hover"
+            asChild
+          >
+            <a
+              href="https://zoom.us/meeting/register/rWk9cYVuRWudwcfWsN_Y2w"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Join our Bi-weekly Orientation Meetings for New Members
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </Button>
+        </div>
       </div>
     </section>
   );

@@ -6,17 +6,19 @@ export function AboutHero() {
           About Us
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-white/90 sm:text-xl">
-          We are a community of tech and creative/knowledge workers, organizers, and researchers mobilizing
+          We are a community of tech workers and knowledge workers, organizing
           to win an equitable and dignified future of work.
         </p>
         <p className="mt-4 text-sm leading-relaxed text-white/90">
-          We began organizing in November 2025 and launched our first Mass Call on February 2026, with 500+ displaced workers, including workers from Amazon and Washington Post.
+          We were formed in November 2025 and launched our first Mass Call on February 2026, with 500+ displaced workers, including laid off workers from Amazon and Washington Post.
         </p>
         <p className="mt-4 text-sm leading-relaxed text-white/80">
           In 2026, we&apos;ve reached 1500+ workers through our programming and events. We are currently unfunded, and entirely volunteer-driven and grassroots, seeking support to hire full-time organizers.{" "}
-          Look at all that we have already built with zero funding.{" "}
+          We&apos;ve accomplished a lot together in one year with only individual donations, and zero grant funding.
+        </p>
+        <p className="mt-4 text-sm leading-relaxed">
           <strong className="font-semibold text-white">
-            Imagine the mass movement we can build if we had your support.
+            Be part of the mass movement <span className="underline">we will</span> build with your support.
           </strong>
         </p>
       </div>

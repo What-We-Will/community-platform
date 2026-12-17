@@ -205,7 +205,7 @@ const CORE_TEAM: TeamMember[] = [
   },
   {
     name: "KA",
-    role: "Designer / Media",
+    role: "Co-founder, Designer / Media for Social Movements",
     bio: "",
   },
   {
@@ -338,6 +338,9 @@ export function AboutTeam() {
           <h2 className="font-bebas text-3xl text-dark-blue sm:text-4xl md:text-5xl">
             Core Organizers
           </h2>
+          <p className="mt-4 max-w-4xl text-xs leading-relaxed text-muted-foreground">
+            Names are displayed as initials to protect the privacy of certain members of our all-volunteer team. We are urgently seeking additional funding to hire full-time staff organizers to help expand our programming and organizing capacity.
+          </p>
           <TeamGrid members={CORE_TEAM} showBio={false} />
         </div>
       </div>
