@@ -41,13 +41,13 @@ const ADVISORY_BOARD = [
   {
     name: "Kaitlin Cort",
     affiliation:
-      "Co-Founder & Interim Board Chair, 20+ years of experience in immigrant labor organizing, former Executive Director of the NY State Assembly Asian Pacific American Task Force.",
+      "Co-Founder & Interim Board Chair, 20+ years of experience in immigrant labor organizing, former Executive Director of the NY State Assembly Asian Pacific American Task Force",
     barClass: "bg-dark-blue",
   },
   {
     name: "Daniel Buk",
     affiliation:
-      "Co-Founder, policy advisor, and labor researcher with CODE-CWA. Tech Workers Coalition and Circuit Breakers organizer. Formerly: Elizabeth Warren staffer, Media Matters researcher.",
+      "Co-Founder, policy advisor, and labor researcher with CODE-CWA. Tech Workers Coalition and Circuit Breakers organizer. Formerly: Elizabeth Warren staffer, Media Matters researcher",
     barClass: "bg-primary-orange",
   },
 ];
