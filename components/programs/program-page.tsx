@@ -507,6 +507,10 @@ export function ProgramPageView({
 
             {page.leadImage && <SlideImage image={page.leadImage} />}
 
+            {page.photos?.map((image) => (
+              <SlideImage key={image.src} image={image} />
+            ))}
+
             {program.campaigns && program.campaigns.length > 0 && (
               <ActiveCampaigns campaigns={program.campaigns} />
             )}

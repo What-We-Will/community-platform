@@ -48,6 +48,14 @@ describe("program pages", () => {
       "https://tinyurl.com/calendarWWW",
       "https://tinyurl.com/calendarWWW",
     ]);
+    expect(page?.photos).toEqual([
+      {
+        src: "/images/programs/community-job-support-gathering.jpg",
+        alt: "Community Job Support members gathered around a dinner table.",
+        width: 962,
+        height: 448,
+      },
+    ]);
     expect(page?.skillshareVideos?.map((video) => video.title)).toEqual([
       "Using Local AI for Resume and Job Search in 2026",
       "Careful Coding with AI",

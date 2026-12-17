@@ -51,6 +51,7 @@ export type ProgramPage = {
   navLabel: string;
   title: string;
   leadImage?: ProgramImage;
+  photos?: ProgramImage[];
   agendaImage?: ProgramImage;
   slidesEmbed?: ProgramSlidesEmbed;
   slidesVideo?: ProgramVideo;
@@ -87,6 +88,14 @@ export const programPages: ProgramPage[] = [
       "/images/programs/community-job-support.webp",
       "Community Job Support programming slide from member orientation, listing standups, mixers, co-working, job search council, and skillshares.",
     ),
+    photos: [
+      {
+        src: "/images/programs/community-job-support-gathering.jpg",
+        alt: "Community Job Support members gathered around a dinner table.",
+        width: 962,
+        height: 448,
+      },
+    ],
     sections: [
       {
         heading: "Schedule",
