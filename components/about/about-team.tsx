@@ -401,7 +401,7 @@ export function AboutTeam() {
             Leadership Team
           </h2>
           <p className="mt-4 max-w-4xl text-xs leading-relaxed text-muted-foreground">
-            Names are displayed as initials to protect the privacy of certain members of our all-volunteer team. We are urgently seeking funding to hire full-time staff organizers to help expand our programming and organizing capacity.
+            Click to read bios. Names are displayed as initials to protect the privacy of certain members of our all-volunteer team. We are currently seeking funding to hire full-time staff organizers to help expand our programming and organizing capacity.
           </p>
           <TeamGrid members={CORE_TEAM} showBio={false} />
         </div>
