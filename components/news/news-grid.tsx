@@ -145,7 +145,7 @@ export function NewsGrid() {
           </h3>
           <p className="mx-auto mt-2 max-w-xl text-base text-white/80">
             Subscribe to our newsletter and get updates on campaigns, events,
-            and resources delivered straight to your inbox.
+            resources, layoff statistics, and labor news. Better yet, join our Newsletter team, and help us be thought leaders in this space.
           </p>
           <Link
             href="/#newsletter"
