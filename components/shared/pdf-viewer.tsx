@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { PDFDocumentProxy } from "pdfjs-dist";
 import { cn } from "@/lib/utils";
 
 // public/pdf.worker.min.mjs must be the worker from the installed pdfjs-dist version.
@@ -32,17 +33,7 @@ export function PdfViewer({ href, title, className }: PdfViewerProps) {
     let renderedWidth = 0;
     const tasks: { cancel: () => void }[] = [];
 
-    const paint = async (pdf: {
-      numPages: number;
-      getPage: (pageNumber: number) => Promise<{
-        getViewport: (params: { scale: number }) => { width: number; height: number };
-        render: (params: {
-          canvas: HTMLCanvasElement;
-          viewport: { width: number; height: number };
-          transform?: number[];
-        }) => { promise: Promise<void>; cancel: () => void };
-      }>;
-    }, width: number) => {
+    const paint = async (pdf: PDFDocumentProxy, width: number) => {
       const current = ++generation;
       renderedWidth = width;
       for (const task of tasks) task.cancel();
