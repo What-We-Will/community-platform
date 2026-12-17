@@ -19,7 +19,7 @@ export function AboutOrientation() {
           <br />
           Against A.I. Displacement
         </h2>
-        <div className="mt-8 overflow-hidden rounded-lg border border-border bg-background">
+        <div className="-mx-4 mt-8 overflow-hidden border border-border bg-background md:mx-0 md:rounded-lg">
           <PdfViewer
             href={SLIDES_HREF}
             title="Member-Led Worker Center slides, updated December 16, 2026"
@@ -37,10 +37,10 @@ export function AboutOrientation() {
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </p>
-        <div className="mt-6 flex justify-center">
+        <div className="mt-6">
           <Button
             size="lg"
-            className="h-auto whitespace-normal rounded-lg bg-primary-orange px-8 py-3 text-center text-base font-semibold text-white shadow-md hover:bg-primary-orange-hover"
+            className="h-auto w-full min-w-0 shrink whitespace-normal rounded-lg bg-primary-orange px-8 py-3 text-center text-base font-semibold text-white shadow-md hover:bg-primary-orange-hover"
             asChild
           >
             <a

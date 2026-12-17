@@ -54,13 +54,16 @@ function SlidesEmbed({ embed }: { embed: ProgramSlidesEmbed }) {
 }
 
 function DocumentEmbed({ src, title }: { src: string; title: string }) {
-  return (
-    <iframe
-      src={src}
-      title={title}
-      className="h-[32rem] w-full rounded-lg border border-border bg-white"
-    />
+  const href = src.split("#")[0];
+  const frameClassName =
+    "-mx-4 h-[32rem] w-[calc(100%+2rem)] min-w-0 border border-border bg-white md:mx-0 md:w-full md:rounded-lg";
+  const frame = href.toLowerCase().includes(".pdf") ? (
+    <PdfViewer href={href} title={title} className={frameClassName} />
+  ) : (
+    <iframe src={src} title={title} className={frameClassName} />
   );
+
+  return <div className="w-full min-w-0">{frame}</div>;
 }
 
 function SideBySide({
@@ -301,6 +304,22 @@ function ActiveCampaigns({ campaigns }: { campaigns: ProgramCampaign[] }) {
   );
 }
 
+function TheoryOfChangeText({ text }: { text: string }) {
+  const phrase = "Theory of Change";
+  const index = text.indexOf(phrase);
+  if (index < 0) return text;
+
+  return (
+    <>
+      {text.slice(0, index)}
+      <Link href="/about-us#our-mission" className={linkClassName}>
+        {phrase}
+      </Link>
+      {text.slice(index + phrase.length)}
+    </>
+  );
+}
+
 function ClosingText({ text, highlight }: { text: string; highlight?: string }) {
   if (!highlight) return text;
   const index = text.indexOf(highlight);
@@ -485,7 +504,7 @@ export function ProgramPageView({
               <PdfViewer
                 href={page.documentEmbed.src}
                 title={page.documentEmbed.title}
-                className="h-[48rem] w-full rounded-lg border border-border bg-white"
+                className="-mx-4 h-[48rem] w-[calc(100%+2rem)] border border-border bg-white md:mx-0 md:w-full md:rounded-lg"
               />
             )}
 
@@ -549,8 +568,11 @@ export function ProgramPageView({
             {(page.closingNote || page.closing) && (
               <div className="space-y-4">
                 {page.closingNote && (
-                  <p className="text-base leading-relaxed text-foreground sm:text-lg">{page.closingNote}</p>
+                  <p className="text-base leading-relaxed text-foreground sm:text-lg">
+                    <TheoryOfChangeText text={page.closingNote} />
+                  </p>
                 )}
+                {page.closingNote && page.closing && <hr className="border-border" />}
                 {page.closing && (
                   <p className="text-2xl font-semibold leading-relaxed text-dark-blue sm:text-3xl">
                     <ClosingText text={page.closing} highlight={page.closingHighlight} />

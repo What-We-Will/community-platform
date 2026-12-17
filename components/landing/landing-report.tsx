@@ -14,7 +14,7 @@ export function LandingReport() {
       <p className="mt-2 text-center text-muted-foreground">
         Our participatory action research report surveying 370+ workers in collaboration with Tech Equity. Published December 2026.
       </p>
-      <div className="relative mt-8 min-h-80 flex-1 overflow-hidden rounded-lg border border-border bg-background">
+      <div className="relative -mx-4 mt-8 min-h-80 flex-1 overflow-hidden border border-border bg-background md:mx-0 md:rounded-lg">
           <PdfViewer
             href={REPORT_HREF}
             title="Tech Workers Speak Out: Anxious and Overworked in the Age of AI"
