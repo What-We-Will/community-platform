@@ -55,8 +55,8 @@ export default async function NewsletterPage() {
               Newsletter
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-white/90 sm:text-xl">
-              Past emails from What We Will — organizing wins, policy updates,
-              and stories from workers on the front lines.
+              Past emails from What We Will: organizing wins, policy updates,
+              and stories from workers. [API update in progress to link full text to each card.]
             </p>
           </div>
         </section>
