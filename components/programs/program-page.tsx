@@ -6,6 +6,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingNav } from "@/components/landing/landing-nav";
 import { Button } from "@/components/ui/button";
+import { DcConvenings } from "@/components/programs/dc-convenings";
 import { ExpandableImage } from "@/components/programs/expandable-image";
 import { InstagramReel } from "@/components/programs/instagram-reel";
 import { YouTubeEmbed } from "@/components/programs/youtube-embed";
@@ -364,11 +365,19 @@ function Summary({
   );
 }
 
-function ProgramSection({ section }: { section: ProgramSlideSection }) {
+const dividerClassName = "border-t border-border pt-10";
+
+function ProgramSection({
+  section,
+  divided = false,
+}: {
+  section: ProgramSlideSection;
+  divided?: boolean;
+}) {
   const headingId = section.heading.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
   return (
-    <div>
+    <div className={divided ? dividerClassName : undefined}>
       <h2 id={headingId} className="font-bebas text-3xl text-dark-blue sm:text-4xl">
         {section.heading}
       </h2>
@@ -521,6 +530,12 @@ export function ProgramPageView({
               <ActiveCampaigns campaigns={program.campaigns} />
             )}
 
+            {page.convenings && (
+              <div className={page.dividedSections ? dividerClassName : undefined}>
+                <DcConvenings convenings={page.convenings} />
+              </div>
+            )}
+
             {page.documentEmbed && (
               <PdfViewer
                 href={page.documentEmbed.src}
@@ -577,7 +592,11 @@ export function ProgramPageView({
             )}
 
             {leadingSections.map((section) => (
-              <ProgramSection key={section.heading} section={section} />
+              <ProgramSection
+                key={section.heading}
+                section={section}
+                divided={page.dividedSections}
+              />
             ))}
 
             {page.agendaImage && <ExpandableImage image={page.agendaImage} />}
@@ -612,7 +631,9 @@ export function ProgramPageView({
             ))}
 
             {showTeamWork && (
-              <WeProvideBlock heading="Our Team's Work" items={program.highlights} />
+              <div className={page.dividedSections ? dividerClassName : undefined}>
+                <WeProvideBlock heading="Our Team's Work" items={program.highlights} />
+              </div>
             )}
 
             {(page.closingNote || page.closing) && (

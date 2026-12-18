@@ -213,7 +213,7 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://architecturesofchange.xyz" parenContent={<>(<strong>Simone Robutti</strong> & Miho Soon)</>}>Architectures for Change</AllyLink>
           ,{" "}
-          <AllyLink href="https://www.techworkercommunityafrica.org">Tech Workers Community Africa</AllyLink>
+          Tech Workers Community Africa
           ,{" "}
           <AllyLink href="https://utaw.tech">UTAWK</AllyLink>
           ,{" "}

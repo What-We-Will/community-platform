@@ -155,6 +155,56 @@ describe("program pages", () => {
     ]);
   });
 
+  it("lists the Senate HELP Committee convening with the Oracle workers letter on the policy page", () => {
+    const page = programPages.find((item) => item.slug === "policy-advocacy");
+
+    expect(page?.convenings).toEqual([
+      {
+        title: "Senate HELP Committee & Senator Bernie Sanders' Team",
+        description:
+          "We brought together Oracle and Meta workers in June 2026 to meet with the Senate HELP Committee and Senator Bernie Sanders' team in a hearing on their experiences with AI surveillance and job displacement in their workplaces.",
+        document: {
+          intro: "Here is the letter submitted by Oracle workers to Sanders' staff, to which he responded that he would help advocate on their behalf.",
+          src: "/reports/oracle-workers-letter-to-senator-sanders.pdf",
+          title: "Oracle Workers Collective letter to Senator Sanders and the U.S. Senate HELP Committee",
+        },
+      },
+      {
+        title: "Policy Conferences in D.C.",
+        description:
+          "Members of our team were invited to participate in the Windfall Trust Labor and AI Conference in D.C. (June 2026) and the Future of Life Institute Pro-Human Assembly in D.C. (September 2026). Read press coverage of each event:",
+        descriptionLinks: [
+          {
+            label: "Windfall Trust Labor and AI Conference in D.C. (June 2026)",
+            href: "https://windfalltrust.org/scenarios/when-americas-economy-meets-ai",
+          },
+          {
+            label: "Future of Life Institute Pro-Human Assembly in D.C. (September 2026)",
+            href: "https://prohumanassembly.org/",
+          },
+        ],
+        articles: [
+          {
+            event: "Windfall Trust Labor and AI Conference, D.C. (June 2026)",
+            outlet: "The Wall Street Journal",
+            headline: "Inside the Room Where America's Brightest Game Out How to Avoid an AI Apocalypse",
+            href: "https://www.wsj.com/tech/ai/inside-the-room-where-americas-brightest-game-out-how-to-avoid-an-ai-apocalypse-9e5e8526",
+            excerpt:
+              "Inside a glass-encased building in downtown Washington, D.C., this past week, a group of experts hunkered down to strategize how to avoid the AI apocalypse that many doomsayers predict.",
+          },
+          {
+            event: "Future of Life Institute Pro-Human Assembly, D.C. (September 2026)",
+            outlet: "The Christian Science Monitor",
+            headline: "From Bernie Sanders to Steve Bannon, diverse AI-safety advocates grow louder",
+            href: "https://www.csmonitor.com/USA/Politics/2026/0916/anthropic-artificial-intelligence-risk-safety",
+            excerpt:
+              "Republican and Democratic politicians came together in Washington with panelists ranging from tech experts to parents to faith leaders, all agreeing on one thing: artificial intelligence must not run wild.",
+          },
+        ],
+      },
+    ]);
+  });
+
   it("embeds the No Robo Bosses Instagram reel on the policy page", () => {
     const page = programPages.find((item) => item.slug === "policy-advocacy");
     const california = page?.sections.find((section) => section.heading === "2026 California Policy Priorities");

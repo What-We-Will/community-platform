@@ -4,6 +4,7 @@ import { LandingNav } from "@/components/landing/landing-nav";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { NewsHero } from "@/components/news/news-hero";
 import { NewsGrid } from "@/components/news/news-grid";
+import { NewsSubnav } from "@/components/news/news-subnav";
 import { canonicalPath } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export default async function NewsPage() {
       <LandingNav user={user ?? undefined} />
       <main className="flex-1">
         <NewsHero />
+        <NewsSubnav />
         <NewsGrid />
       </main>
       <LandingFooter />

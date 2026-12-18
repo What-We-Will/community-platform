@@ -219,8 +219,17 @@ const CORE_TEAM: TeamMember[] = [
   },
   {
     name: "KC",
-    role: "Interim Board, Advisor: Organizing & Policy (cofounder)",
+    role: "Interim Board Advisor: Organizing & Policy (cofounder)",
     bio: "",
+    profile: {
+      name: "Kaitlin",
+      image: "/images/team/kaitlin-cort.jpeg",
+      paragraphs: [
+        "Kaitlin is a co-founder of What We Will, helping to bring together an amazing team with diverse skills across organizing, research, policy, and engineering. She helps develop strategy and vision, and builds external partnerships, while seeking funding and resources for the organization to continue to grow in capacity. She led organizing campaigns at What We Will with Oracle and Meta, and co-developed the \"basic income experiment\", a cash disbursement program with the Fund for Guaranteed Income. She has also worked on engineering for the platform, and building curriculum that ties together technical skills in the age of AI, with worker organizing training and political activation.",
+        "Kaitlin has 10 years of experience as a software engineer/data scientist and 20+ years experience in immigrant labor organizing and policy work. She led the Basebuilding working group at Tech Workers Coalition, and cofounded Civic Spark, a civic tech worker cooperative in Tulsa, Oklahoma. Prior to tech, she co-founded Red Canary Song, the first solidarity union for immigrant massage workers and sex workers in the U.S., which helped pass two laws in the New York State legislature. Kaitlin trained in informal sector worker center organizing at the Street Vendor Project, and worked on migrant labor rights and policy research for the National Domestic Workers Alliance. She also led the policy media and communication team at NSWP, an international human rights organization, bringing together 100+ sex worker organizations across the world, speaking at the United Nations to win the endorsement of the UNDP, Human Rights Watch, and Amnesty International for the decriminalization and labor rights of sex workers.",
+        "Kaitlin served as the Executive Director of the Asian Pacific American Task Force in the New York State Assembly, and led various Asian American community organizations, since co-founding Chinatown Literacy Project in 2004 with Chinatown Youth Initiatives. She has a Master's in Data Science for Public Policy at NYU, and studied Mathematics and Economics at Columbia University, and graduate-level computer science at UPenn and MIT. In her free time, she enjoys reading and reviewing books on GoodReads, planting pollinator-friendly wildflowers, and devoutly seeking out people to have tacos with her on Tuesdays.",
+      ],
+    },
   },
   {
     name: "MG",

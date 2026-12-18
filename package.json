@@ -20,6 +20,8 @@
     }
   },
   "scripts": {
+    "sync-newsletters": "node scripts/sync-newsletters.mjs",
+    "capture-newsletters": "node scripts/capture-newsletters.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

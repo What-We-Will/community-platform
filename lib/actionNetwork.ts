@@ -3,6 +3,49 @@ const ACTION_NETWORK_BASE_URL =
 const ACTION_NETWORK_API_KEY = process.env.ACTION_NETWORK_API_KEY;
 const ACTION_NETWORK_FORM_ID = process.env.ACTION_NETWORK_FORM_ID;
 
+export type NewsletterMessage = {
+  id: string;
+  subject: string;
+  sentDate: string;
+  href: string;
+};
+
+export async function fetchSentNewsletters(): Promise<NewsletterMessage[]> {
+  if (!ACTION_NETWORK_API_KEY) return [];
+
+  const messages: NewsletterMessage[] = [];
+  let url: string | null = `${ACTION_NETWORK_BASE_URL}/messages?per_page=25`;
+
+  while (url) {
+    const res = await fetch(url, {
+      headers: { "OSDI-API-Token": ACTION_NETWORK_API_KEY },
+      next: { revalidate: 3600 },
+    });
+    if (!res.ok) break;
+    const data = (await res.json()) as {
+      _embedded?: { "osdi:messages"?: Array<{
+        identifiers: string[];
+        subject: string;
+        sent_start_date?: string;
+        status: string;
+        administrative_url: string;
+      }> };
+      _links?: { next?: { href: string } };
+    };
+
+    for (const msg of data._embedded?.["osdi:messages"] ?? []) {
+      if (msg.status !== "sent" || !msg.sent_start_date) continue;
+      const id = msg.identifiers[0]?.replace("action_network:", "") ?? "";
+      const href = msg.administrative_url.replace(/\/manage$/, "");
+      messages.push({ id, subject: msg.subject, sentDate: msg.sent_start_date, href });
+    }
+
+    url = data._links?.next?.href ?? null;
+  }
+
+  return messages.sort((a, b) => b.sentDate.localeCompare(a.sentDate));
+}
+
 if (!ACTION_NETWORK_API_KEY) {
   // Intentionally throw at module init in non-test environments so misconfig is obvious
   if (process.env.NODE_ENV !== "test") {
