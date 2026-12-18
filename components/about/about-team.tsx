@@ -207,12 +207,22 @@ const CORE_TEAM: TeamMember[] = [
   },
   {
     name: "CV",
-    role: "Fundraising & Grants",
+    role: "Fundraising & Grants, Leadership & Fiscal Sponsor",
+    bio: "",
+  },
+  {
+    name: "DG",
+    role: "Community-building & Games",
     bio: "",
   },
   {
     name: "DH",
     role: "Lead Organizer & Participatory Action Researcher",
+    bio: "",
+  },
+  {
+    name: "DM",
+    role: "Engineering Team, Community Job Support: Leetcode practice",
     bio: "",
   },
   {
@@ -233,6 +243,11 @@ const CORE_TEAM: TeamMember[] = [
         "Outside of What We Will, she works with local fashion designers in Philadelphia promoting their collections and telling the story of fashion and manufacturing through an exhibit called the Eras of Fashion.",
       ],
     },
+  },
+  {
+    name: "JT",
+    role: "Curriculum Development & Product (cofounder)",
+    bio: "",
   },
   {
     name: "KA",
@@ -309,6 +324,11 @@ const CORE_TEAM: TeamMember[] = [
   {
     name: "TR",
     role: "Lead Organizer - Platform Engineering Team",
+    bio: "",
+  },
+  {
+    name: "WL",
+    role: "Educational Lead, Curriculum Design",
     bio: "",
   },
 ];
@@ -435,7 +455,7 @@ export function AboutTeam() {
 
         <div>
           <h2 className="font-bebas text-3xl text-dark-blue sm:text-4xl md:text-5xl">
-            Leadership Team
+            Leadership Team &amp; Organizers
           </h2>
           <p className="mt-4 max-w-4xl text-xs leading-relaxed text-muted-foreground">
             Click to read bios. Names are displayed as initials to protect the privacy of certain members of our all-volunteer team. We are currently seeking funding to hire full-time staff organizers to help expand our programming and organizing capacity.
