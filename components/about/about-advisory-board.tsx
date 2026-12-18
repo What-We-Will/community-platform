@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 
 const ADVISOR_COLUMNS = 4;
@@ -185,8 +186,8 @@ export function AboutAdvisoryBoard() {
           ))}
         </ul>
         <p className="mt-10 text-sm leading-relaxed text-muted-foreground">
-          Solidarity and gratitude to our movement allies who have provided us training and support in our first year at{" "}
-          Meta Workers for Change
+          <strong>Solidarity and gratitude to our movement allies</strong> who have provided us training and support in our first year at{" "}
+          <strong>Meta Workers for Change</strong>
           ,{" "}
           <AllyLink href="https://www.amazonclimatejustice.org">Amazon Employees for Climate Justice (AECJ)</AllyLink>
           ,{" "}
@@ -202,31 +203,35 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://collectiveaction.tech">Collective Action in Tech</AllyLink>
           ,{" "}
-          <AllyLink href="https://www.workersdecide.tech">WorkersDecide.tech (Gershom Bazerman)</AllyLink>
+          <AllyLink href="https://www.workersdecide.tech" parenContent={<>(<strong>Gershom Bazerman</strong>)</>}>WorkersDecide.tech</AllyLink>
           ,{" "}
           <AllyLink href="https://workerorganizing.org">Emergency Workers Organizing Committee (EWOC)</AllyLink>
           ,{" "}
           <AllyLink href="https://organizing4power.org">Organizing 4 Power</AllyLink>
           ,{" "}
-          <AllyLink href="http://momentumcommunity.org">Momentum (Saij & Wilder)</AllyLink>
+          <AllyLink href="http://momentumcommunity.org" parenContent={<>(Saij & <strong>Wilder</strong>)</>}>Momentum</AllyLink>
+          ,{" "}
+          <AllyLink href="https://architecturesofchange.xyz" parenContent={<>(<strong>Simone Robutti</strong> & Miho Soon)</>}>Architectures for Change</AllyLink>
           ,{" "}
           <AllyLink href="https://www.techworkercommunityafrica.org">Tech Workers Community Africa</AllyLink>
           ,{" "}
           <AllyLink href="https://utaw.tech">UTAWK</AllyLink>
           ,{" "}
-          <AllyLink href="https://athenaforall.org">Athena Coalition (Andrea Dehlendorf & William Hardy)</AllyLink>
+          <AllyLink href="https://athenaforall.org" parenContent={<>(<strong>Andrea Dehlendorf & William Hardy</strong>)</>}>Athena Coalition</AllyLink>
           ,{" "}
-          <AllyLink href="https://united4respect.org">United for Respect (Bianca Agustin)</AllyLink>
+          <AllyLink href="https://united4respect.org" parenContent={<>(<strong>Bianca Agustin</strong>)</>}>United for Respect</AllyLink>
           ,{" "}
           <AllyLink href="https://iceout.org">ICEout (AnnE)</AllyLink>
           ,{" "}
+          Tech & Roses (<strong>Crystal</strong> & Wilder)
+          ,{" "}
           <AllyLink href="https://calaborfed.org">California Labor Federation</AllyLink>
           ,{" "}
-          <AllyLink href="https://publicintegrityproject.org">Public Integrity Project (Brendan Ballou)</AllyLink>
+          <AllyLink href="https://publicintegrityproject.org" parenContent={<>(<strong>Brendan Ballou</strong>)</>}>Public Integrity Project</AllyLink>
           ,{" "}
-          <AllyLink href="https://sugarlaw.org">Sugar Law Center for Economic and Social Justice (Jacob Fallman, Tony Paris)</AllyLink>
+          <AllyLink href="https://sugarlaw.org" parenContent={<>(<strong>Jacob Fallman</strong>, Tony Paris)</>}>Sugar Law Center for Economic and Social Justice</AllyLink>
           ,{" "}
-          <AllyLink href="https://bds.org">Brooklyn Legal Defenders (Nicole Salk)</AllyLink>
+          <AllyLink href="https://bds.org" parenContent={<>(<strong>Nicole Salk</strong>)</>}>Brooklyn Legal Defenders</AllyLink>
           ,{" "}
           <AllyLink href="https://legalaidnyc.org">Legal Aid Society of New York</AllyLink>
           ,{" "}
@@ -238,9 +243,9 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://irreplaceable.org">Windfall Trust (Deric Cheng)</AllyLink>
           ,{" "}
-          <AllyLink href="https://irreplaceable.org">Future of Life Institute (Wes McEnany)</AllyLink>
+          <AllyLink href="https://irreplaceable.org" parenContent={<>(<strong>Wes McEnany</strong>)</>}>Future of Life Institute</AllyLink>
           ,{" "}
-          <AllyLink href="https://irreplaceable.org">Metagov & Aspen Institute (B Cavello)</AllyLink>
+          <AllyLink href="https://irreplaceable.org" parenContent={<>(<strong>B Cavello</strong>)</>}>Metagov & Aspen Institute</AllyLink>
           ,{" "}
           <AllyLink href="https://uitcc.org">UITTC</AllyLink>
           , and{" "}
@@ -252,11 +257,18 @@ export function AboutAdvisoryBoard() {
   );
 }
 
-function AllyLink({ href, children }: { href: string; children: string }) {
+function AllyLink({ href, children, parenContent }: { href: string; children: string; parenContent?: ReactNode }) {
+  const parenIndex = parenContent !== undefined ? -1 : children.indexOf("(");
+  const linked = parenIndex >= 0 ? children.slice(0, parenIndex).trimEnd() : children;
+  const paren = parenIndex >= 0 ? children.slice(parenIndex) : null;
   return (
-    <Link href={href} target="_blank" rel="noopener noreferrer" className={linkClassName}>
-      {children}
-      <span className="sr-only"> (opens in a new tab)</span>
-    </Link>
+    <>
+      <Link href={href} target="_blank" rel="noopener noreferrer" className={linkClassName}>
+        {linked}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </Link>
+      {parenContent && <span className="text-muted-foreground"> {parenContent}</span>}
+      {!parenContent && paren && <span className="text-muted-foreground"> {paren}</span>}
+    </>
   );
 }
