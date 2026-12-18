@@ -33,9 +33,9 @@ const ADVISORY_BOARD = [
     linkHref: "https://againsttecholigarchy.com/",
   },
   {
-    name: "Jerome Greco",
-    affiliation: "Public Defender, Legal Aid Society, Digital Forensics Unit, Anti-Surveillance & Tech/AI Policy",
-    href: "https://www.law.columbia.edu/faculty/jerome-greco",
+    name: "Terry Hale",
+    affiliation:
+      "Helping thousands of his colleagues at Oracle after mass layoffs. Terry is a true leader and inspiration to all of us.",
   },
   {
     name: "Tim Newman",
@@ -44,8 +44,13 @@ const ADVISORY_BOARD = [
     href: "https://techequity.us/people/tim-newman/",
   },
   {
-    name: "Misha Hadar",
-    affiliation: "Communications Workers of America (UCAW Board)",
+    name: "Jerome Greco",
+    affiliation: "Public Defender, Legal Aid Society, Digital Forensics Unit, Anti-Surveillance & Tech/AI Policy",
+    href: "https://www.law.columbia.edu/faculty/jerome-greco",
+  },
+  {
+    name: "Dr. Misha Hadar",
+    affiliation: "Professor, Communications Workers of America (UCAW Board)",
   },
   {
     name: "Yonatan Miller",
@@ -66,11 +71,6 @@ const ADVISORY_BOARD = [
     name: "Andrew Stettner",
     affiliation: "Former (founding) advisor, while Senior Director of Economic Security at National Employment Law Project",
     href: "https://autismsociety.org/team/andy-stettner/",
-  },
-  {
-    name: "Kaitlin C.",
-    affiliation:
-      "Co-Founder, leading the Interim Board, 20+ years of experience in immigrant labor organizing, former Executive Director of the NY State Assembly Asian Pacific American Task Force",
   },
   {
     name: "Daniel Buk",
@@ -217,7 +217,7 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://utaw.tech">UTAWK</AllyLink>
           ,{" "}
-          <AllyLink href="https://athenaforall.org" parenContent={<>(<strong>Andrea Dehlendorf & William Hardy</strong>)</>}>Athena Coalition</AllyLink>
+          <AllyLink href="https://athenaforall.org" parenContent={<>(<strong>Andrea Dehlendorf & William Fitzgerald</strong>)</>}>Athena Coalition</AllyLink>
           ,{" "}
           <AllyLink href="https://united4respect.org" parenContent={<>(<strong>Bianca Agustin</strong>)</>}>United for Respect</AllyLink>
           ,{" "}
