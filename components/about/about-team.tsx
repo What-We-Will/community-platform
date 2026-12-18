@@ -212,7 +212,7 @@ const CORE_TEAM: TeamMember[] = [
   },
   {
     name: "DG",
-    role: "Community-building & Games",
+    role: "Community-building & Games, Platform Engineer",
     bio: "",
   },
   {
