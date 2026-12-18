@@ -10,6 +10,8 @@ import { DcConvenings } from "@/components/programs/dc-convenings";
 import { ExpandableImage } from "@/components/programs/expandable-image";
 import { InstagramReel } from "@/components/programs/instagram-reel";
 import { YouTubeEmbed } from "@/components/programs/youtube-embed";
+import { PhotoRow } from "@/components/programs/photo-row";
+import { LinkedText } from "@/components/shared/linked-text";
 import { PdfViewer } from "@/components/shared/pdf-viewer";
 import { corePrograms, type ProgramCampaign } from "@/lib/programs";
 import type { ProgramImage, ProgramPage, ProgramResourceEmbed, ProgramScheduleCell, ProgramScheduleRow, ProgramSlideSection, ProgramSlidesEmbed, ProgramVideo } from "@/lib/program-pages";
@@ -421,9 +423,14 @@ function ProgramSection({
       )}
       {section.paragraphs?.map((paragraph) => (
         <p key={paragraph} className="mt-4 text-base leading-relaxed">
-          {paragraph}
+          {section.paragraphLinks ? (
+            <LinkedText text={paragraph} links={section.paragraphLinks} />
+          ) : (
+            paragraph
+          )}
         </p>
       ))}
+      {section.photos && <PhotoRow photos={section.photos} />}
       {section.infoLink && (
         <p className="mt-4 text-base leading-relaxed">
           {section.infoLink.before}{" "}

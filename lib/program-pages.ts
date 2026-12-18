@@ -23,6 +23,8 @@ export type ProgramSlideSection = {
   schedule?: ProgramScheduleRow[];
   scheduleColumns?: { name: string; time: string; extra?: string[] };
   paragraphs?: string[];
+  paragraphLinks?: ProgramScheduleLink[];
+  photos?: ProgramImage[];
   infoLink?: { before: string; href: string };
   image?: ProgramImage;
   instagramReel?: { permalink: string; title: string };
@@ -307,7 +309,7 @@ export const programPages: ProgramPage[] = [
       {
         title: "Senate HELP Committee & Senator Bernie Sanders' Team",
         description:
-          "We brought together Oracle and Meta workers in June 2026 to meet with the Senate HELP Committee and Senator Bernie Sanders' team in a hearing on their experiences with AI surveillance and job displacement in their workplaces.",
+          "We brought together Oracle and Meta workers in June 2026 to meet with the Senate HELP Committee and Senator Bernie Sanders' team in a hearing on their experiences with AI surveillance and job displacement in their workplaces, to inform policy that the Sanders team is putting forth.",
         document: {
           intro: "Here is the letter submitted by Oracle workers to Sanders' staff, to which he responded that he would help advocate on their behalf.",
           src: "/reports/oracle-workers-letter-to-senator-sanders.pdf",
@@ -317,7 +319,7 @@ export const programPages: ProgramPage[] = [
       {
         title: "Policy Conferences in D.C.",
         description:
-          "Members of our team were invited to participate in the Windfall Trust Labor and AI Conference in D.C. (June 2026) and the Future of Life Institute Pro-Human Assembly in D.C. (September 2026). Read press coverage of each event:",
+          "Members of our team were invited to participate in the Windfall Trust Labor and AI Conference in D.C. (June 2026) and the Future of Life Institute Pro-Human Assembly in D.C. (September 2026).\n\nRead press coverage of each event:",
         descriptionLinks: [
           {
             label: "Windfall Trust Labor and AI Conference in D.C. (June 2026)",
@@ -382,6 +384,30 @@ export const programPages: ProgramPage[] = [
         ],
         paragraphs: [
           "We are part of a state-wide coalition in NY that advocates for similar UI expansion & protections.",
+        ],
+      },
+      {
+        heading: "Conferences",
+        paragraphs: [
+          "We also presented workshops and spoke on panels at the Take Back Tech and Circuit Breakers conferences in 2026.",
+        ],
+        paragraphLinks: [
+          { label: "Take Back Tech", href: "https://www.takebacktech.com/" },
+          { label: "Circuit Breakers", href: "https://techworkerscoalition.org/circuit-breakers/" },
+        ],
+        photos: [
+          {
+            src: "/images/programs/conference-group-photo.jpg",
+            alt: "Six organizers wearing conference badges stand together outdoors in front of a brick building.",
+            width: 790,
+            height: 602,
+          },
+          {
+            src: "/images/programs/take-back-tech-workshop.jpg",
+            alt: "Instagram story from What We Will's account showing speakers presenting a workshop on building worker power against the tech oligarchy at Take Back Tech, beside the Take Back Tech banner.",
+            width: 577,
+            height: 1024,
+          },
         ],
       },
     ],

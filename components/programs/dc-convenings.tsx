@@ -1,34 +1,9 @@
+import { LinkedText } from "@/components/shared/linked-text";
 import { PdfViewer } from "@/components/shared/pdf-viewer";
-import type { ProgramConvening, ProgramScheduleLink } from "@/lib/program-pages";
+import type { ProgramConvening } from "@/lib/program-pages";
 
 const linkClassName =
   "font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-orange";
-
-function escapePattern(text: string) {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function LinkedText({ text, links }: { text: string; links: ProgramScheduleLink[] }) {
-  const pattern = new RegExp(`(${links.map((link) => escapePattern(link.label)).join("|")})`);
-
-  return text.split(pattern).map((part, index) => {
-    const link = links.find((item) => item.label === part);
-    if (!link) return part;
-
-    return (
-      <a
-        key={link.href}
-        href={link.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={linkClassName}
-      >
-        {part}
-        <span className="sr-only"> (opens in a new tab)</span>
-      </a>
-    );
-  });
-}
 
 export function DcConvenings({ convenings }: { convenings: ProgramConvening[] }) {
   return (
@@ -39,13 +14,15 @@ export function DcConvenings({ convenings }: { convenings: ProgramConvening[] })
       {convenings.map((convening) => (
         <div key={convening.title} className="space-y-4">
           <h3 className="text-xl font-semibold text-dark-blue">{convening.title}</h3>
-          <p className="text-base leading-relaxed text-foreground sm:text-lg">
-            {convening.descriptionLinks ? (
-              <LinkedText text={convening.description} links={convening.descriptionLinks} />
-            ) : (
-              convening.description
-            )}
-          </p>
+          {convening.description.split("\n\n").map((paragraph) => (
+            <p key={paragraph} className="text-base leading-relaxed text-foreground sm:text-lg">
+              {convening.descriptionLinks ? (
+                <LinkedText text={paragraph} links={convening.descriptionLinks} />
+              ) : (
+                paragraph
+              )}
+            </p>
+          ))}
           {convening.document && (
             <>
               <p className="text-base leading-relaxed text-foreground sm:text-lg">
