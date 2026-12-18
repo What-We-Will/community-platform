@@ -184,7 +184,7 @@ export function AboutAdvisoryBoard() {
             </li>
           ))}
         </ul>
-        <p className="mt-10 text-base leading-relaxed text-muted-foreground">
+        <p className="mt-10 text-sm leading-relaxed text-muted-foreground">
           Solidarity and gratitude to our movement allies who have provided us training and support in our first year at{" "}
           Meta Workers for Change
           ,{" "}
