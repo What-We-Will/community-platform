@@ -172,6 +172,14 @@ const CORE_TEAM: TeamMember[] = [
     name: "AM",
     role: "Lead Organizer - Advocacy & Policy Research",
     bio: "",
+    profile: {
+      name: "Andy M.",
+      paragraphs: [
+        "Andy M. is a seasoned product designer with 25 years of experience in nearly every corner of the industry. He started in editorial and media, then did agency consulting on education and large retail systems projects, built products at startups, and now works in big tech. He has watched technology change many times along the way, but none of those changes compares to the shift AI is bringing now.",
+        "Andy has spent his career using design to solve human problems, from accessibility to cognitive load to the outcomes people actually need. He leads with empathy, and he believes in worker equity: the people who build technology, and the people it affects, deserve a real vision of what it creates. That belief drives his work as a lead on the Policy and Advocacy team at What We Will. He has worked on lobby days in Sacramento for California's No Robo Bosses Act, a bill that would limit how employers use AI and automated systems to make decisions about workers.",
+        "For most of his career, Andy has lived two lives: one as a tech worker, the other supporting movement work. That work taught him that how a system is designed decides who it serves. Now that AI is reshaping the industry and threatening to concentrate wealth and power in fewer hands, the two lives have come together. Today, he brings a designer's instinct and the lessons of movement work to the same question: how do we shape AI so it serves people instead of hurting them?",
+      ],
+    },
   },
   {
     name: "AT",
@@ -209,8 +217,17 @@ const CORE_TEAM: TeamMember[] = [
   },
   {
     name: "HJ",
-    role: "Lead Organizer - Media & Digital Organizing Team",
+    role: "Lead Organizer of Media Team & Co-Lead Layoff Crisis Support",
     bio: "",
+    profile: {
+      name: "Hope",
+      image: "/images/team/hope.jpeg",
+      paragraphs: [
+        "Hope comes from the world of MarTech working as a digital marketer and is reborn as an organizer in the fight against big tech and ongoing layoffs due to investing in data centers.",
+        "In What We Will, Hope is the lead of the media & digital organizing working group and co-lead of the layoff crisis support and organizing working group. She's consulting on building out a new member acquisition program, involving welcome journey campaigns, CRM, and developing Standard Operating Procedures for ongoing communications.",
+        "Outside of What We Will, she works with local fashion designers in Philadelphia promoting their collections and telling the story of fashion and manufacturing through an exhibit called the Eras of Fashion.",
+      ],
+    },
   },
   {
     name: "KA",

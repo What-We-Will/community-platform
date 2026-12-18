@@ -13,7 +13,7 @@ import {
 
 export type LeadershipProfile = {
   name: string;
-  image: string;
+  image?: string;
   imagePosition?: string;
   paragraphs: string[];
 };
@@ -43,15 +43,17 @@ export function LeadershipBioCard({
       </DialogTrigger>
       <DialogContent className="flex max-h-[min(48rem,calc(100svh-8rem))] w-[min(30rem,calc(100%-2rem))] max-w-[30rem] flex-col gap-0 overflow-hidden p-0 sm:w-[min(30rem,calc(100%-8rem))] sm:max-w-[30rem] [&_[data-slot=dialog-close]]:top-6 [&_[data-slot=dialog-close]]:right-6">
         <div className="flex shrink-0 items-center gap-5 px-10 pt-10 pr-16 sm:px-12 sm:pt-12">
-          <div className="relative size-20 shrink-0 overflow-hidden rounded-lg bg-muted sm:size-28">
-            <Image
-              src={profile.image}
-              alt=""
-              fill
-              className={`object-cover ${profile.imagePosition ?? "object-[center_18%]"}`}
-              sizes="(min-width: 640px) 112px, 80px"
-            />
-          </div>
+          {profile.image ? (
+            <div className="relative size-20 shrink-0 overflow-hidden rounded-lg bg-muted sm:size-28">
+              <Image
+                src={profile.image}
+                alt=""
+                fill
+                className={`object-cover ${profile.imagePosition ?? "object-[center_18%]"}`}
+                sizes="(min-width: 640px) 112px, 80px"
+              />
+            </div>
+          ) : null}
           <DialogHeader className="min-w-0 justify-center text-left">
             <DialogTitle className="text-xl text-dark-blue">{profile.name}</DialogTitle>
           </DialogHeader>
