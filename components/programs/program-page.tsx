@@ -442,7 +442,7 @@ function SkillshareBand({
 }) {
   return (
     <section className="w-full bg-primary-orange px-4 py-8 text-white sm:px-6 md:py-10">
-      <div className="mx-auto w-full max-w-4xl">
+      <div className="mx-auto w-full max-w-2xl">
         <h3 className="text-xl font-semibold sm:text-2xl">{heading}</h3>
         <div
           className={`mt-5 grid w-full grid-cols-1 gap-4 ${videos.length > 1 ? "md:grid-cols-2 md:gap-6" : ""}`}
@@ -587,18 +587,18 @@ export function ProgramPageView({
             )}
           </div>
 
+          {page.resourceEmbed && (
+            <div className="mt-10 mb-10 md:mb-12">
+              <ResourceEmbedBlock embed={page.resourceEmbed} />
+            </div>
+          )}
+
           {(page.slidesEmbed || page.slidesVideo) && page.slidesHeading && (
-            <div className="mt-10">
+            <div className="mt-10 mb-16 md:mb-20">
               <SideBySide heading={page.slidesHeading} note={page.slidesNote}>
                 {page.slidesEmbed && <SlidesEmbed embed={page.slidesEmbed} />}
                 {page.slidesVideo && <YouTubeEmbed video={page.slidesVideo} />}
               </SideBySide>
-            </div>
-          )}
-
-          {page.resourceEmbed && (
-            <div className="mt-10 mb-10 md:mb-12">
-              <ResourceEmbedBlock embed={page.resourceEmbed} />
             </div>
           )}
 
