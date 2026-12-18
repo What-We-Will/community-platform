@@ -170,7 +170,7 @@ const WORKING_GROUPS: TeamMember[] = [
 const CORE_TEAM: TeamMember[] = [
   {
     name: "AM",
-    role: "Lead Organizer - Advocacy & Policy Research",
+    role: "Lead Organizer - Policy & Advocacy, Governance, Safety",
     bio: "",
     profile: {
       name: "Andy M.",
@@ -217,7 +217,7 @@ const CORE_TEAM: TeamMember[] = [
   },
   {
     name: "DH",
-    role: "Lead Organizer & Participatory Action Researcher",
+    role: "Lead Organizer & Participatory Action Researcher, Governance",
     bio: "",
   },
   {
