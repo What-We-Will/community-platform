@@ -6,6 +6,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingNav } from "@/components/landing/landing-nav";
 import { Button } from "@/components/ui/button";
+import { ExpandableImage } from "@/components/programs/expandable-image";
 import { InstagramReel } from "@/components/programs/instagram-reel";
 import { YouTubeEmbed } from "@/components/programs/youtube-embed";
 import { PdfViewer } from "@/components/shared/pdf-viewer";
@@ -523,6 +524,37 @@ export function ProgramPageView({
               />
             )}
 
+            {page.compactDocument && (
+              <div className="pt-10">
+                <h2 className="font-bebas text-3xl text-dark-blue sm:text-4xl">
+                  {page.compactDocument.heading}
+                </h2>
+                <div className="mt-4 grid items-center gap-6 md:grid-cols-2">
+                  <div className="text-base leading-relaxed text-foreground sm:text-lg">
+                    <p>
+                      <a
+                        href={page.compactDocument.articleHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-bold text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-orange"
+                      >
+                        {page.compactDocument.title}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>{" "}
+                      {page.compactDocument.afterTitle}
+                    </p>
+                    <p className="mt-6">{page.compactDocument.description}</p>
+                  </div>
+                  <iframe
+                    src={page.compactDocument.src}
+                    title={page.compactDocument.title}
+                    loading="lazy"
+                    className="h-96 w-full rounded-lg border border-border bg-white"
+                  />
+                </div>
+              </div>
+            )}
+
             {page.slug === "layoff-support" && (
               <div className="flex justify-center">
                 <Button
@@ -539,7 +571,7 @@ export function ProgramPageView({
               <WeProvideBlock items={program.highlights} />
             )}
 
-            {page.agendaImage && <SlideImage image={page.agendaImage} />}
+            {page.agendaImage && <ExpandableImage image={page.agendaImage} />}
 
             {leadingSections.map((section) => (
               <ProgramSection key={section.heading} section={section} />

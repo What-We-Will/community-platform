@@ -184,7 +184,79 @@ export function AboutAdvisoryBoard() {
             </li>
           ))}
         </ul>
+        <p className="mt-10 text-base leading-relaxed text-muted-foreground">
+          Solidarity and gratitude to our movement allies who have provided us training and support in our first year at{" "}
+          Meta Workers for Change
+          ,{" "}
+          <AllyLink href="https://www.amazonclimatejustice.org">Amazon Employees for Climate Justice (AECJ)</AllyLink>
+          ,{" "}
+          <AllyLink href="https://www.alphabetworkersunion.org">Alphabet Workers Union</AllyLink>
+          ,{" "}
+          <AllyLink href="https://linktr.ee/wowgg_cwa">Blizzard Game Workers Union</AllyLink>
+          ,{" "}
+          <AllyLink href="https://code-cwa.org">CODE-CWA</AllyLink>
+          ,{" "}
+          <AllyLink href="https://nytimesguild.org/tech/">New York Times Tech Guild</AllyLink>
+          ,{" "}
+          <AllyLink href="https://posttechguild.org">Washington Post Tech Guild</AllyLink>
+          ,{" "}
+          <AllyLink href="https://collectiveaction.tech">Collective Action in Tech</AllyLink>
+          ,{" "}
+          <AllyLink href="https://www.workersdecide.tech">WorkersDecide.tech (Gershom Bazerman)</AllyLink>
+          ,{" "}
+          <AllyLink href="https://workerorganizing.org">Emergency Workers Organizing Committee (EWOC)</AllyLink>
+          ,{" "}
+          <AllyLink href="https://organizing4power.org">Organizing 4 Power</AllyLink>
+          ,{" "}
+          <AllyLink href="http://momentumcommunity.org">Momentum (Saij & Wilder)</AllyLink>
+          ,{" "}
+          <AllyLink href="https://www.techworkercommunityafrica.org">Tech Workers Community Africa</AllyLink>
+          ,{" "}
+          <AllyLink href="https://utaw.tech">UTAWK</AllyLink>
+          ,{" "}
+          <AllyLink href="https://athenaforall.org">Athena Coalition (Andrea Dehlendorf & William Hardy)</AllyLink>
+          ,{" "}
+          <AllyLink href="https://united4respect.org">United for Respect (Bianca Agustin)</AllyLink>
+          ,{" "}
+          <AllyLink href="https://iceout.org">ICEout (AnnE)</AllyLink>
+          ,{" "}
+          <AllyLink href="https://calaborfed.org">California Labor Federation</AllyLink>
+          ,{" "}
+          <AllyLink href="https://publicintegrityproject.org">Public Integrity Project (Brendan Ballou)</AllyLink>
+          ,{" "}
+          <AllyLink href="https://sugarlaw.org">Sugar Law Center for Economic and Social Justice (Jacob Fallman, Tony Paris)</AllyLink>
+          ,{" "}
+          <AllyLink href="https://bds.org">Brooklyn Legal Defenders (Nicole Salk)</AllyLink>
+          ,{" "}
+          <AllyLink href="https://legalaidnyc.org">Legal Aid Society of New York</AllyLink>
+          ,{" "}
+          <AllyLink href="https://home.coworker.org">Coworker.org</AllyLink>
+          ,{" "}
+          <AllyLink href="https://evitable.com">Evitable</AllyLink>
+          ,{" "}
+          <AllyLink href="https://irreplaceable.org">Irreplaceable</AllyLink>
+          ,{" "}
+          <AllyLink href="https://irreplaceable.org">Windfall Trust (Deric Cheng)</AllyLink>
+          ,{" "}
+          <AllyLink href="https://irreplaceable.org">Future of Life Institute (Wes McEnany)</AllyLink>
+          ,{" "}
+          <AllyLink href="https://irreplaceable.org">Metagov & Aspen Institute (B Cavello)</AllyLink>
+          ,{" "}
+          <AllyLink href="https://uitcc.org">UITTC</AllyLink>
+          , and{" "}
+          <AllyLink href="https://www.nelp.org/explore-the-issues/unemployment-insurance/">NELP UI Movement</AllyLink>
+          .
+        </p>
       </div>
     </section>
+  );
+}
+
+function AllyLink({ href, children }: { href: string; children: string }) {
+  return (
+    <Link href={href} target="_blank" rel="noopener noreferrer" className={linkClassName}>
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </Link>
   );
 }

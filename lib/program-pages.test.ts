@@ -70,6 +70,16 @@ describe("program pages", () => {
       src: "/reports/tech-workers-speak-out.pdf",
       title: "Tech Workers Speak Out: Anxious and Overworked in the Age of AI",
     });
+    expect(page?.compactDocument).toEqual({
+      heading: "TWC Zine",
+      src: "https://techworkerscoalition.org/assets/files/tendrils_issue_1_compressed.pdf",
+      title: "Tendrils: Tech Workers Organizing in the End Times",
+      articleHref:
+        "https://techworkerscoalition.org/blog/2026/10/28/tendrils-tech-workers-organizing-in-the-end-times/",
+      afterTitle: "is a project we helped initiate with the Tech Workers Coalition.",
+      description:
+        "This issue shares stories from organizers doing the daily work of the tech labor movement, and how we keep taking collective action when the industry is built to drain that commitment.",
+    });
   });
 
   it("lists resource links on Layoff Support", () => {

@@ -34,8 +34,10 @@ export function AboutPartners() {
             <PartnerLink href="https://aicommonsproject.org">AI Commons Project</PartnerLink>
             ,{" "}
             <PartnerLink href="https://www.nelp.org">National Employment Law Project</PartnerLink>
-            , and{" "}
+            ,{" "}
             <PartnerLink href="https://labortechresearchnetwork.org">LaborTech Research Network</PartnerLink>
+            , and{" "}
+            <PartnerLink href="https://jwj.org">Jobs with Justice</PartnerLink>
             .
           </p>
           <p>
