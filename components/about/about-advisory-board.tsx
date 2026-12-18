@@ -221,7 +221,7 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://united4respect.org" parenContent={<>(<strong>Bianca Agustin</strong>)</>}>United for Respect</AllyLink>
           ,{" "}
-          <AllyLink href="https://iceout.org">ICEout (AnnE)</AllyLink>
+          <AllyLink href="https://iceout.org" parenContent={<>(<strong>AnnE</strong>)</>}>ICEout</AllyLink>
           ,{" "}
           Tech & Roses (<strong>Crystal</strong> & Wilder)
           ,{" "}
