@@ -571,11 +571,11 @@ export function ProgramPageView({
               <WeProvideBlock items={program.highlights} />
             )}
 
-            {page.agendaImage && <ExpandableImage image={page.agendaImage} />}
-
             {leadingSections.map((section) => (
               <ProgramSection key={section.heading} section={section} />
             ))}
+
+            {page.agendaImage && <ExpandableImage image={page.agendaImage} />}
 
             {aiCommonsIndex !== -1 && program.highlights.length > 0 && (
               <WeProvideBlock items={program.highlights} />
