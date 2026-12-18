@@ -32,7 +32,7 @@ export function LeadershipBioCard({
       <DialogTrigger asChild>
         <button
           type="button"
-          className="group flex h-full min-w-0 w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-primary-orange/25 bg-card p-4 text-left shadow-sm transition-colors hover:border-primary-orange/50 hover:bg-primary-orange/[0.04] hover:shadow-md focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-orange"
+          className="group flex h-full min-w-0 w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-primary-orange/30 bg-primary-orange/[0.07] p-4 text-left shadow-sm transition-colors hover:border-primary-orange/50 hover:bg-primary-orange/[0.12] hover:shadow-md focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-orange"
         >
           <h3 className="break-words font-semibold text-foreground decoration-primary-orange/50 underline-offset-4 group-hover:underline">
             {initials}

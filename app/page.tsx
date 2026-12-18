@@ -4,7 +4,7 @@ import { LandingPage } from "@/components/landing/landing-page";
 import { canonicalPath, OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Worker Organizing for Dignity in the Age of AI",
+  title: "Worker Organizing for Equity in the Age of AI",
   description:
     "What We Will is a nonprofit worker center organizing tech workers displaced by AI—through mutual aid, policy advocacy, layoff support, and community power.",
   alternates: canonicalPath("/"),
