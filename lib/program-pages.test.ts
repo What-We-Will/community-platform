@@ -39,6 +39,9 @@ describe("program pages", () => {
       "Mixers and Game Nights",
     ]);
     expect(programming?.schedule?.every((row) => typeof row.time === "string")).toBe(true);
+    expect(programming?.schedule?.find((row) => row.name === "Job Search Support Program")?.time).toBe(
+      "2 groups meeting currently throughout the week.\nEach session runs on a 10-week cycle. Groups are currently not open to new members until the next cycle.",
+    );
     expect(
       programming?.schedule
         ?.filter((row) => row.link)

@@ -275,6 +275,17 @@ const CORE_TEAM: TeamMember[] = [
     name: "SS",
     role: "Lead Organizer - Community Job Support, Program Manager",
     bio: "",
+    profile: {
+      name: "Sabrina Shuss, PMP | Program Management & Workforce Development",
+      image: "/images/team/sabrina-shuss.jpg",
+      paragraphs: [
+        "Sabrina Shuss is a certified Project Management Professional (PMP) whose background spans operations, risk management, process improvement, and cross-functional leadership. She holds a degree in Business Administration with a minor in Psychology from the University of California, Irvine, and currently works in graduate medical education at Oklahoma State University.",
+        "As an early member of What We Will's core team, Sabrina played an instrumental role in translating the organization's vision into actionable programs and operational frameworks. She directed program management across six teams during WWW's formative stages, establishing processes to support collaboration, organizational alignment, and sustainable growth.",
+        "Within Workforce Development, Sabrina led the Job Search Support Group, facilitating daily standups, collaborative coworking sessions, and Job Search Councils to provide structure, accountability, and community for individuals navigating career transitions. She also led organizational orientations and authored the original 60-page Layoff Resource Guide, a comprehensive resource designed to help displaced workers navigate the complexities of unemployment and career reentry.",
+        "Her professional interests lie at the intersection of organizational psychology, systems thinking, and operational excellence, with a particular emphasis on building sustainable, human-centered organizations. She is drawn to the challenge of translating ambitious ideas into practical, enduring solutions that improve how people work and access opportunities.",
+        "Outside of her professional pursuits, Sabrina enjoys theater, culinary experimentation, and exploring new creative disciplines.",
+      ],
+    },
   },
   {
     name: "TH",

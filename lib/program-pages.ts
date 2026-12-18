@@ -132,7 +132,7 @@ export const programPages: ProgramPage[] = [
           { name: "Daily Standups", time: "M-F at 8am PT / 11am ET" },
           {
             name: "Job Search Support Program",
-            time: "3 groups meeting currently throughout the week. Pick which time works for you.",
+            time: "2 groups meeting currently throughout the week.\nEach session runs on a 10-week cycle. Groups are currently not open to new members until the next cycle.",
           },
           { name: "Co-Working Sessions", time: "Daily, various times, see Calendar.", link: calendarLink },
           { name: "Skillshare Workshops & Book Club", time: "Ad Hoc, See Calendar", link: calendarLink },
