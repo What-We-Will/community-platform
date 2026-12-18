@@ -170,7 +170,7 @@ export const programPages: ProgramPage[] = [
     },
     slidesHeading: "Meta Solidarity Videos",
     slidesNote:
-      "From Cory Doctorow, Simone Robutti (TWC), Dr. Karina Ripley (LaborTech Research Network), Tim Newman (Tech Equity), Alphabet Workers Union organizer, and others",
+      "From Cory Doctorow, Simone Robutti (Tech Workers Coalition), Dr. Karina Ripley (LaborTech Research Network), Tim Newman (Tech Equity), Alphabet Workers Union organizer, and others",
     resourceEmbed: {
       heading: "Oracle Collective Severance Negotiation Campaign",
       pdfSrc: "https://movement.wwwrise.org/WWW%20Oracle%20Layoff%20Resource%20Guide.pdf",

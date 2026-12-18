@@ -86,7 +86,7 @@ function SideBySide({
       </h2>
       {note && (
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-dark-blue sm:text-base">
-          <LinkedPhrase text={note} />
+          {note}
         </p>
       )}
       <div className="mt-4 grid grid-cols-1 items-start gap-4 md:grid-cols-2 md:gap-6 [&>*]:min-w-0 [&>*]:w-full">

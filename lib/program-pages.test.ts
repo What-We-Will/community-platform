@@ -102,7 +102,7 @@ describe("program pages", () => {
     ]);
     expect(page?.slidesHeading).toBe("Meta Solidarity Videos");
     expect(page?.slidesNote).toBe(
-      "From Cory Doctorow, Simone Robutti, Dr. Karina Ripley (LaborTech Research Network), Tim Newman (Tech Equity), Alphabet Workers Union organizer, and others",
+      "From Cory Doctorow, Simone Robutti (Tech Workers Coalition), Dr. Karina Ripley (LaborTech Research Network), Tim Newman (Tech Equity), Alphabet Workers Union organizer, and others",
     );
     expect(page?.slidesVideo?.youtubeId).toBe("WbQeZ1Ued4Y");
     expect(page?.resourceEmbed?.heading).toBe(
