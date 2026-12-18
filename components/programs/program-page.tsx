@@ -391,12 +391,17 @@ function ProgramSection({ section }: { section: ProgramSlideSection }) {
       )}
       {section.items && (
         <ul className="mt-4 space-y-3">
-          {section.items.map((item) => (
-            <li key={item} className="flex gap-3 text-base leading-relaxed">
-              <Check className="mt-1 size-4 shrink-0 text-primary-orange" aria-hidden />
-              <span>{item}</span>
-            </li>
-          ))}
+          {section.items.map((item) => {
+            const billMatch = item.match(/^((AB|SB) \d+)(.*)/s);
+            return (
+              <li key={item} className="flex gap-3 text-base leading-relaxed">
+                <Check className="mt-1 size-4 shrink-0 text-primary-orange" aria-hidden />
+                <span>
+                  {billMatch ? <><strong>{billMatch[1]}</strong>{billMatch[3]}</> : item}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       )}
       {section.instagramReel && (

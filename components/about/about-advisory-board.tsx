@@ -241,11 +241,11 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://irreplaceable.org">Irreplaceable</AllyLink>
           ,{" "}
-          <AllyLink href="https://irreplaceable.org">Windfall Trust (Deric Cheng)</AllyLink>
+          <AllyLink href="https://windfalltrust.org">Windfall Trust (Deric Cheng)</AllyLink>
           ,{" "}
-          <AllyLink href="https://irreplaceable.org" parenContent={<>(<strong>Wes McEnany</strong>)</>}>Future of Life Institute</AllyLink>
+          <AllyLink href="https://futureoflife.org" parenContent={<>(<strong>Wes McEnany</strong>)</>}>Future of Life Institute</AllyLink>
           ,{" "}
-          <AllyLink href="https://irreplaceable.org" parenContent={<>(<strong>B Cavello</strong>)</>}>Metagov & Aspen Institute</AllyLink>
+          <AllyLink href="https://metagov.org">Metagov</AllyLink> & <AllyLink href="https://www.aspeninstitute.org" parenContent={<>(<strong>B Cavello</strong>)</>}>Aspen Institute</AllyLink>
           ,{" "}
           <AllyLink href="https://uitcc.org">UITTC</AllyLink>
           , and{" "}
