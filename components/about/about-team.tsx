@@ -290,6 +290,15 @@ const CORE_TEAM: TeamMember[] = [
     name: "SJ",
     role: "Lead Organizer - Participatory Action Research",
     bio: "",
+    profile: {
+      name: "Sonia J.",
+      paragraphs: [
+        "Sonia has been a UX Researcher and mentor for about 10 years. Prior to her experience as a researcher, she was an employment lawyer. While she has worked in a number of different tech companies, her unique background gives her the expertise to work in heavily regulated industries such as healthcare and finance.",
+        "She has now taken her qualitative interviewing skills into supporting policy changes from the ground up. She has started community organizing in San Francisco on efforts such as employment and layoff guidance and creating safer intersections in the city.",
+        "In What We Will, Sonia has led the Participatory Action Research working group in creating a green paper on the state of tech workers today. This paper outlines the realities of working in companies with mass layoffs and AI mandates and provides direction on policy changes based on worker experiences.",
+        "Sonia is passionate about teaching people about their employment rights and creating strong community support networks. In her free time, she enjoys outdoor rock climbing, water color painting and spoiling her cat.",
+      ],
+    },
   },
   {
     name: "SS",
