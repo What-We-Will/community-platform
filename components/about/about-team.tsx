@@ -207,7 +207,7 @@ const CORE_TEAM: TeamMember[] = [
   },
   {
     name: "CV",
-    role: "Fundraising & Grants, Leadership & Fiscal Sponsor",
+    role: "Fundraising & Grants, Fiscal Sponsor",
     bio: "",
   },
   {
