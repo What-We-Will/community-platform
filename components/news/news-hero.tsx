@@ -6,7 +6,7 @@ export function NewsHero() {
           News & Updates
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-white/90 sm:text-xl">
-          Stay up to date with the latest from our community organizing wins,
+          Stay up to date with the latest from our community: organizing wins,
           policy updates, resources, and stories from workers on the front lines.
         </p>
         <p className="mt-3 text-sm leading-relaxed text-white/75">

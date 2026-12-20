@@ -2,7 +2,9 @@ import Link from "next/link";
 import { ArrowRight, Calendar, Tag } from "lucide-react";
 import { ARTICLES, type Article } from "@/lib/news";
 import { InstagramEmbed } from "@/components/news/instagram-embed";
+import { LinkedInCard } from "@/components/news/linkedin-card";
 import { NewsAchievements } from "@/components/news/news-achievements";
+import { NewsletterCta } from "@/components/news/newsletter-cta";
 
 const CATEGORY_COLORS: Record<string, string> = {
   "Policy & Advocacy": "bg-accent-blue/10 text-accent-blue",
@@ -111,6 +113,7 @@ export function NewsGrid() {
     <section className="border-t bg-white px-4 py-12 md:py-16">
       <div className="mx-auto max-w-6xl space-y-8">
         <InstagramEmbed />
+        <LinkedInCard />
         {/* Achievements highlights */}
         <NewsAchievements />
 
@@ -139,22 +142,7 @@ export function NewsGrid() {
         </div>
 
         {/* Newsletter CTA */}
-        <div className="rounded-xl bg-primary-orange px-6 py-10 text-center text-white md:px-12">
-          <h3 className="font-bebas text-3xl tracking-wide sm:text-4xl">
-            Stay in the Loop
-          </h3>
-          <p className="mx-auto mt-2 max-w-xl text-base text-white/80">
-            Subscribe to our newsletter and get updates on campaigns, events,
-            resources, layoff statistics, and labor news. Better yet, join our Newsletter team, and help us be thought leaders in this space.
-          </p>
-          <Link
-            href="/#newsletter"
-            className="mt-6 inline-flex items-center gap-2 rounded-md bg-white px-6 py-2.5 text-sm font-semibold text-primary-orange transition-colors hover:bg-white/90"
-          >
-            Subscribe
-            <ArrowRight className="size-4" />
-          </Link>
-        </div>
+        <NewsletterCta />
       </div>
     </section>
   );

@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { LandingNav } from "@/components/landing/landing-nav";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { NewsSubnav } from "@/components/news/news-subnav";
+import { NewsletterCta } from "@/components/news/newsletter-cta";
 import { canonicalPath } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -89,6 +90,9 @@ export default async function NewsletterPage() {
               ))}
             </ul>
           )}
+          <div className="mt-12">
+            <NewsletterCta />
+          </div>
         </section>
       </main>
       <LandingFooter />
