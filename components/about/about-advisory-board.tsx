@@ -245,7 +245,7 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://home.coworker.org">Coworker.org</AllyLink>
           ,{" "}
-          <AllyLink href="https://formation.dev" parenContent={<>(<strong>Michael Novati</strong>)</>}>Formation</AllyLink>
+          <AllyLink href="https://formation.dev" parenContent={<>(<strong>Michael & Sophie Novati</strong>)</>}>Formation</AllyLink>
           ,{" "}
           <AllyLink href="https://evitable.com">Evitable</AllyLink>
           ,{" "}
@@ -257,8 +257,7 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://metagov.org">Metagov</AllyLink> & <AllyLink href="https://www.aspeninstitute.org" parenContent={<>(<strong>B Cavello</strong>)</>}>Aspen Institute</AllyLink>
           ,{" "}
-          <AllyLink href="https://uitcc.org">UITTC</AllyLink>
-          , and{" "}
+          and{" "}
           <AllyLink href="https://www.nelp.org/explore-the-issues/unemployment-insurance/" parenContent={<>(<strong>Alexa Tapia</strong>)</>}>NELP UI Movement</AllyLink>
           .
         </p>
