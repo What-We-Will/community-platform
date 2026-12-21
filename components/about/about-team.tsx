@@ -309,6 +309,7 @@ const CORE_TEAM: TeamMember[] = [
     profile: {
       name: "Sabrina S, PMP | Program Management & Workforce Development",
       image: "/images/team/sabrina-shuss.jpg",
+      pronouns: "they/them",
       paragraphs: [
         "Sabrina S. is a certified Project Management Professional (PMP) whose background spans operations, risk management, process improvement, and cross-functional leadership. She holds a degree in Business Administration with a minor in Psychology from the University of California, Irvine, and currently works in graduate medical education at Oklahoma State University.",
         "As an early member of What We Will's core team, Sabrina played an instrumental role in translating the organization's vision into actionable programs and operational frameworks. She directed program management across six teams during WWW's formative stages, establishing processes to support collaboration, organizational alignment, and sustainable growth.",
@@ -320,7 +321,7 @@ const CORE_TEAM: TeamMember[] = [
   },
   {
     name: "TH",
-    role: "Co-Founder SuiteEscape. Helping thousands of his colleagues at Oracle after mass layoffs.",
+    role: "Product Lead for Engineering Platform, Layoff Support & Policy",
     bio: "",
     profile: {
       name: "Terry Hale",
@@ -471,8 +472,10 @@ export function AboutTeam() {
             Leadership Team &amp; Organizers
           </h2>
           <LeadershipPhotoStrip
-            profiles={CORE_TEAM.flatMap((member) =>
-              member.profile && hasPhoto(member.profile) ? [member.profile] : [],
+            members={CORE_TEAM.flatMap((member) =>
+              member.profile && hasPhoto(member.profile)
+                ? [{ role: member.role, profile: member.profile }]
+                : [],
             )}
           />
           <p className="mt-4 max-w-4xl text-xs leading-relaxed text-muted-foreground">

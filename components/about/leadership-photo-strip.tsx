@@ -1,9 +1,13 @@
 import Image from "next/image";
 import { ArrowLeftRight } from "lucide-react";
 
-import type { LeadershipProfile } from "@/components/about/leadership-bio-card";
+import {
+  LeadershipBioDialog,
+  type LeadershipProfile,
+} from "@/components/about/leadership-bio-card";
 
 type PhotoProfile = LeadershipProfile & { image: string };
+export type PhotoMember = { role: string; profile: PhotoProfile };
 
 /** First name only: "Sabrina S, PMP | Program Management" -> "Sabrina". */
 export function photoName(name: string) {
@@ -13,16 +17,18 @@ export function photoName(name: string) {
     .replace(/[,|]+$/, "");
 }
 
+/** Caption under a photo: first name, plus pronouns when given. */
+export function photoLabel(profile: LeadershipProfile) {
+  const name = photoName(profile.name);
+  return profile.pronouns ? `${name} (${profile.pronouns})` : name;
+}
+
 export function hasPhoto(profile: LeadershipProfile): profile is PhotoProfile {
   return Boolean(profile.image);
 }
 
-export function LeadershipPhotoStrip({
-  profiles,
-}: {
-  profiles: PhotoProfile[];
-}) {
-  if (profiles.length === 0) return null;
+export function LeadershipPhotoStrip({ members }: { members: PhotoMember[] }) {
+  if (members.length === 0) return null;
 
   return (
     <div className="mt-6">
@@ -38,20 +44,28 @@ export function LeadershipPhotoStrip({
         className="overflow-x-auto overscroll-x-contain pb-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-orange [&::-webkit-scrollbar]:h-3 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-muted-foreground/50 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-muted"
       >
         <ul className="flex w-max snap-x gap-4">
-          {profiles.map((profile) => (
+          {members.map(({ role, profile }) => (
             <li key={profile.name} className="w-40 shrink-0 snap-start sm:w-44">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted">
-                <Image
-                  src={profile.image}
-                  alt=""
-                  fill
-                  className={`object-cover ${profile.imagePosition ?? "object-[center_18%]"}`}
-                  sizes="(min-width: 640px) 176px, 160px"
-                />
-              </div>
-              <p className="mt-2 text-sm font-semibold text-dark-blue">
-                {photoName(profile.name)}
-              </p>
+              <LeadershipBioDialog role={role} profile={profile}>
+                <button
+                  type="button"
+                  className="group block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-orange"
+                >
+                  <span className="relative block aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted transition-shadow group-hover:shadow-md">
+                    <Image
+                      src={profile.image}
+                      alt=""
+                      fill
+                      className={`object-cover ${profile.imagePosition ?? "object-[center_18%]"}`}
+                      sizes="(min-width: 640px) 176px, 160px"
+                    />
+                  </span>
+                  <span className="mt-2 block text-sm font-semibold text-dark-blue decoration-primary-orange/50 underline-offset-4 group-hover:underline">
+                    {photoLabel(profile)}
+                    <span className="sr-only"> - open biography</span>
+                  </span>
+                </button>
+              </LeadershipBioDialog>
             </li>
           ))}
         </ul>

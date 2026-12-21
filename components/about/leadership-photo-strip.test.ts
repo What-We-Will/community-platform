@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasPhoto, photoName } from "./leadership-photo-strip";
+import { hasPhoto, photoLabel, photoName } from "./leadership-photo-strip";
 
 describe("photoName", () => {
   it("keeps a single name as is", () => {
@@ -15,6 +15,18 @@ describe("photoName", () => {
     expect(photoName("Sabrina S, PMP | Program Management & Workforce Development")).toBe(
       "Sabrina",
     );
+  });
+});
+
+describe("photoLabel", () => {
+  it("is just the first name without pronouns", () => {
+    expect(photoLabel({ name: "Terry Hale", paragraphs: [] })).toBe("Terry");
+  });
+
+  it("adds pronouns in parentheses when given", () => {
+    expect(
+      photoLabel({ name: "Sabrina S, PMP | Program", pronouns: "they/them", paragraphs: [] }),
+    ).toBe("Sabrina (they/them)");
   });
 });
 

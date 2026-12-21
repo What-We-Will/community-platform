@@ -35,7 +35,7 @@ const ADVISORY_BOARD = [
   {
     name: "Terry Hale",
     affiliation:
-      "Helping thousands of his colleagues at Oracle after mass layoffs. Terry is a true leader and inspiration to all of us.",
+      "Co-Founder SuiteEscape. Helping thousands of his colleagues at Oracle after mass layoffs.",
   },
   {
     name: "Tim Newman",
