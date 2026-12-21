@@ -68,7 +68,7 @@ export function LandingNav({ user }: { user?: User | null }) {
                 About Us
                 <ChevronDown className="size-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
               </Link>
-              <div className="invisible absolute left-0 top-full mt-1 w-44 rounded-md border border-border/60 bg-white py-1 shadow-md opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div className="invisible absolute left-0 top-full mt-1 w-52 rounded-md border border-border/60 bg-white py-1 shadow-md opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                 <Link
                   href="/about-us#our-mission"
                   className="block px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary-orange/5 hover:text-primary-orange"
@@ -81,6 +81,12 @@ export function LandingNav({ user }: { user?: User | null }) {
                   className="block px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary-orange/5 hover:text-primary-orange"
                 >
                   Who We Are
+                </Link>
+                <Link
+                  href="/about-us/impact-report"
+                  className="block px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary-orange/5 hover:text-primary-orange"
+                >
+                  Annual Impact Report
                 </Link>
               </div>
             </div>
@@ -221,6 +227,13 @@ export function LandingNav({ user }: { user?: User | null }) {
               onClick={() => setIsMobileMenuOpen(false)}
             >
               └ Who We Are
+            </Link>
+            <Link
+              href="/about-us/impact-report"
+              className="text-sm font-medium text-primary-orange/80 transition-colors hover:text-primary-orange"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              └ Annual Impact Report
             </Link>
 
             <button

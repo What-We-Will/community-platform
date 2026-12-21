@@ -7,10 +7,17 @@ import { cn } from "@/lib/utils";
 // public/pdf.worker.min.mjs must be the worker from the installed pdfjs-dist version.
 const WORKER_SRC = "/pdf.worker.min.mjs";
 
+// Space kept free around a page when `fitPage` is on: sticky nav plus breathing room.
+const PAGE_VIEWPORT_MARGIN = 120;
+// Never shrink a page below this height, so it stays readable on short windows.
+const MIN_PAGE_HEIGHT = 480;
+
 type PdfViewerProps = {
   href: string;
   title: string;
   className: string;
+  /** Size each page so a whole page fits on screen, instead of filling the width. */
+  fitPage?: boolean;
 };
 
 export function fitWidthScale(pageWidth: number, containerWidth: number) {
@@ -18,7 +25,18 @@ export function fitWidthScale(pageWidth: number, containerWidth: number) {
   return containerWidth / pageWidth;
 }
 
-export function PdfViewer({ href, title, className }: PdfViewerProps) {
+export function fitPageScale(
+  pageWidth: number,
+  pageHeight: number,
+  containerWidth: number,
+  maxHeight: number,
+) {
+  const widthScale = fitWidthScale(pageWidth, containerWidth);
+  if (pageHeight <= 0 || maxHeight <= 0) return widthScale;
+  return Math.min(widthScale, maxHeight / pageHeight);
+}
+
+export function PdfViewer({ href, title, className, fitPage = false }: PdfViewerProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const pagesRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "fallback">("loading");
@@ -46,7 +64,15 @@ export function PdfViewer({ href, title, className }: PdfViewerProps) {
         const page = await pdf.getPage(pageNumber);
         if (cancelled || current !== generation) return;
         const base = page.getViewport({ scale: 1 });
-        const viewport = page.getViewport({ scale: fitWidthScale(base.width, width) });
+        const scale = fitPage
+          ? fitPageScale(
+              base.width,
+              base.height,
+              width,
+              Math.max(window.innerHeight - PAGE_VIEWPORT_MARGIN, MIN_PAGE_HEIGHT),
+            )
+          : fitWidthScale(base.width, width);
+        const viewport = page.getViewport({ scale });
         const canvas = document.createElement("canvas");
         canvas.width = Math.floor(viewport.width * ratio);
         canvas.height = Math.floor(viewport.height * ratio);
@@ -123,10 +149,17 @@ export function PdfViewer({ href, title, className }: PdfViewerProps) {
       if (pdfDocument) void pdfDocument.destroy();
       else void loadingTask?.destroy();
     };
-  }, [href]);
+  }, [href, fitPage]);
 
   if (status === "fallback") {
-    return <iframe src={`${href}#zoom=page-width`} title={title} className={className} />;
+    return (
+      <iframe
+        src={`${href}#zoom=page-width`}
+        title={title}
+        // An iframe has no intrinsic height; with fitPage give it at least one full (letter) page.
+        className={cn(className, fitPage && "aspect-[612/792] h-auto")}
+      />
+    );
   }
 
   return (
@@ -143,7 +176,10 @@ export function PdfViewer({ href, title, className }: PdfViewerProps) {
       {status === "loading" && (
         <p className="px-4 py-6 text-sm text-muted-foreground">Loading document…</p>
       )}
-      <div ref={pagesRef} className="w-full min-w-0" />
+      <div
+        ref={pagesRef}
+        className={cn("w-full min-w-0", fitPage && "flex flex-col items-center gap-4 py-4")}
+      />
     </div>
   );
 }

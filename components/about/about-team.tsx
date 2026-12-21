@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { ImpactReportCta } from "@/components/about/impact-report-cta";
 import { LeadershipBioCard, type LeadershipProfile } from "@/components/about/leadership-bio-card";
 
 type TeamMember = {
@@ -428,8 +429,10 @@ function TeamGrid({ members, showBio = true }: { members: TeamMember[]; showBio?
 
 export function AboutTeam() {
   return (
-    <section className="border-t bg-white px-4 py-16 md:py-24">
+    <section className="bg-white px-4 pb-16 md:pb-24">
       <div className="mx-auto max-w-6xl space-y-16">
+        <ImpactReportCta />
+
         <div id="workers-collective" className="scroll-mt-24">
           <h2 className="font-bebas text-3xl text-dark-blue sm:text-4xl md:text-5xl">
             Workers Collective
