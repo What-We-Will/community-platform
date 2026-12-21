@@ -33,7 +33,7 @@ export function OurMission() {
               Community Support
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-white/95 sm:text-base">
-              As a tech cooperative, we are worker-owners who build this platform democratically, and provide resources to help laid off and early career workers navigate a changing job
+              As a cooperative, we run this organization democratically, and provide resources to help laid-off and early career workers navigate a changing job
               landscape with community job search tools, layoff crisis support, skill sharing, civic tech projects, and mutual aid.
             </p>
           </div>
@@ -42,9 +42,9 @@ export function OurMission() {
               Advocacy &amp; Policy
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-white/95 sm:text-base">
-              We organize to advance &quot;Human-First&quot; AI practices
-              to empower workers&apos; voices in decision-making, strengthen our social safety net, and fight for bold policies that ensure equitable access to quality jobs, and a dignified future of
-              shared prosperity.
+              We build a mass movement of workers to engage in policy coalitions that win worker power in AI governance,
+              economic stability for job transitions, and a freeze on frontier AI advancement that lacks
+              safeguards for protecting workers and communities.
             </p>
           </div>
         </div>
