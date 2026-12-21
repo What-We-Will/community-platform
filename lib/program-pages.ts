@@ -165,7 +165,7 @@ export const programPages: ProgramPage[] = [
         },
         paragraphs: [
           "A.I. was built on all of our human intellectual labor, and we deserve a share of the profits made by AI companies that are actively displacing workers.",
-          "We piloted the first 'basic income' program in the world to address AI displacement, supporting workers who have been directly displaced by AI with $1000/month for 12 months during their career transitions",
+          "We co-designed and helped to pilot the first 'basic income' program in the world to address AI displacement, supporting workers who have been directly displaced by AI with $1000/month for 12 months during their career transitions",
         ],
       },
     ],
