@@ -262,7 +262,7 @@ export function AboutAdvisoryBoard() {
         </p>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
           Special thanks to Brendan Ballou, founder of the{" "}
-          <AllyLink href="https://publicintegrityproject.org">Public Integrity Project</AllyLink> and former Special Counsel, U.S. Department of Justice, Antitrust Division, who won the fight for workers against Twitter and Elon Musk. We&apos;re grateful for all of your ongoing help and support to workers in our membership.
+          <AllyLink href="https://publicintegrityproject.org">Public Integrity Project</AllyLink> and former Special Counsel, U.S. Department of Justice, Antitrust Division, who won the fight for workers against Twitter and Elon Musk. We&apos;re grateful for all of your ongoing support and help to workers in our membership.
         </p>
         <ResistFundNote />
       </div>
