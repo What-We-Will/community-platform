@@ -243,9 +243,9 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://www.llrlaw.com">Lichten & Liss-Riordan (Shannon Liss-Riordan)</AllyLink>
           ,{" "}
-          <AllyLink href="https://home.coworker.org">Coworker.org</AllyLink>
-          ,{" "}
           <AllyLink href="https://formation.dev" parenContent={<>(<strong>Michael & Sophie Novati</strong>)</>}>Formation</AllyLink>
+          ,{" "}
+          <AllyLink href="https://home.coworker.org">Coworker.org</AllyLink>
           ,{" "}
           <AllyLink href="https://evitable.com">Evitable</AllyLink>
           ,{" "}
