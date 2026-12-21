@@ -235,7 +235,7 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://bds.org" parenContent={<>(<strong>Nicole Salk</strong>)</>}>Brooklyn Legal Defenders</AllyLink>
           ,{" "}
-          <AllyLink href="https://legalaidnyc.org">Legal Aid Society of New York</AllyLink>
+          <AllyLink href="https://legalaidnyc.org" parenContent={<>(<strong>Jerome Greco</strong>)</>}>Legal Aid Society of New York</AllyLink>
           ,{" "}
           <AllyLink href="https://raisnerroupinian.com">Raisner Roupinian (Jack Raisner)</AllyLink>
           ,{" "}
@@ -257,12 +257,16 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://metagov.org">Metagov</AllyLink> & <AllyLink href="https://www.aspeninstitute.org" parenContent={<>(<strong>B Cavello</strong>)</>}>Aspen Institute</AllyLink>
           ,{" "}
+          <AllyLink href="https://uitcc.org">UITCC (Marcus Courtney)</AllyLink>
+          ,{" "}
+          <AllyLink href="https://jwj.org" parenContent={<>(<strong>Michaela Winter</strong>)</>}>Jobs with Justice</AllyLink>
+          ,{" "}
           and{" "}
           <AllyLink href="https://www.nelp.org/explore-the-issues/unemployment-insurance/" parenContent={<>(<strong>Alexa Tapia</strong>)</>}>NELP UI Movement</AllyLink>
           .
         </p>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-          Special thanks to Brendan Ballou, founder of the{" "}
+          Special thanks to <strong>Brendan Ballou</strong>, founder of the{" "}
           <AllyLink href="https://publicintegrityproject.org">Public Integrity Project</AllyLink> and former Special Counsel, U.S. Department of Justice, Antitrust Division, who won the fight for workers against Twitter and Elon Musk. We&apos;re grateful for all of your ongoing support and help to workers in our membership.
         </p>
         <ResistFundNote />

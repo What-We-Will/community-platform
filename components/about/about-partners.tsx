@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { PartnerLogos } from "@/components/about/partner-logos";
+
 const linkClassName =
   "font-medium text-primary-orange underline underline-offset-2 hover:text-primary-orange-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-orange";
 
@@ -36,6 +38,8 @@ export function AboutPartners() {
             <PartnerLink href="https://www.nelp.org">National Employment Law Project</PartnerLink>
             ,{" "}
             <PartnerLink href="https://labortechresearchnetwork.org">LaborTech Research Network</PartnerLink>
+            ,{" "}
+            <PartnerLink href="https://evitable.com">Evitable</PartnerLink>
             , and{" "}
             <PartnerLink href="https://jwj.org">Jobs with Justice</PartnerLink>
             .
@@ -49,6 +53,7 @@ export function AboutPartners() {
             </strong>
           </p>
         </div>
+        <PartnerLogos />
       </div>
     </section>
   );
