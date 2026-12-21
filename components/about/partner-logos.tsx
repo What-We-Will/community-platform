@@ -51,6 +51,14 @@ const PARTNER_LOGOS = [
     className: "h-14",
   },
   {
+    name: "Public Integrity Project",
+    href: "https://publicintegrityproject.org",
+    src: "public-integrity-project.png",
+    width: 750,
+    height: 247,
+    className: "h-14",
+  },
+  {
     name: "Jobs with Justice",
     href: "https://jwj.org",
     src: "jobs-with-justice.svg",

@@ -37,6 +37,8 @@ export function AboutPartners() {
             ,{" "}
             <PartnerLink href="https://www.nelp.org">National Employment Law Project</PartnerLink>
             ,{" "}
+            <PartnerLink href="https://publicintegrityproject.org">Public Integrity Project</PartnerLink>
+            ,{" "}
             <PartnerLink href="https://labortechresearchnetwork.org">LaborTech Research Network</PartnerLink>
             ,{" "}
             <PartnerLink href="https://evitable.com">Evitable</PartnerLink>
