@@ -33,7 +33,7 @@ export function OurMission() {
               Community Support
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-white/95 sm:text-base">
-              As a cooperative, we run this organization democratically, and provide resources to help laid-off and early career workers navigate a changing job
+              As a cooperative, we run this worker center democratically, and provide resources to help laid-off and early career workers navigate a rapidly changing job
               landscape with community job search tools, layoff crisis support, skill sharing, civic tech projects, and mutual aid.
             </p>
           </div>
