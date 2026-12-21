@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 
+import { ResistFundNote } from "@/components/about/resist-fund-note";
+
 const ADVISOR_COLUMNS = 4;
 const ADVISOR_BAR_COLORS = [
   "bg-primary-orange",
@@ -254,6 +256,7 @@ export function AboutAdvisoryBoard() {
           <AllyLink href="https://www.nelp.org/explore-the-issues/unemployment-insurance/">NELP UI Movement (Alexa Tapia)</AllyLink>
           .
         </p>
+        <ResistFundNote />
       </div>
     </section>
   );
