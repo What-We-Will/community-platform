@@ -11,6 +11,7 @@ import { ExpandableImage } from "@/components/programs/expandable-image";
 import { InstagramReel } from "@/components/programs/instagram-reel";
 import { YouTubeEmbed } from "@/components/programs/youtube-embed";
 import { PhotoRow } from "@/components/programs/photo-row";
+import { ToolScreenshotLink } from "@/components/programs/tool-screenshot-link";
 import { LinkedText } from "@/components/shared/linked-text";
 import { PdfViewer } from "@/components/shared/pdf-viewer";
 import { corePrograms, type ProgramCampaign } from "@/lib/programs";
@@ -636,6 +637,8 @@ export function ProgramPageView({
             {trailingSections.map((section) => (
               <ProgramSection key={section.heading} section={section} />
             ))}
+
+            {page.toolLink && <ToolScreenshotLink tool={page.toolLink} />}
 
             {showTeamWork && (
               <div className={page.dividedSections ? dividerClassName : undefined}>

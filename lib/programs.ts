@@ -157,6 +157,19 @@ const layoffSupportLinks: NavChildLink[] = [
   },
 ];
 
+const participatoryResearchLinks: NavChildLink[] = [
+  {
+    label: "Tech Workers Speak Out",
+    href: "/reports/tech-workers-speak-out.pdf",
+    external: true,
+  },
+  {
+    label: "WARN Layoff Tracker",
+    href: "https://warn-tracker.streamlit.app",
+    external: true,
+  },
+];
+
 // Anchors on the Policy page (heading ids are slugs of the section headings).
 const policyAdvocacyLinks: NavChildLink[] = [
   { label: "Washington D.C. Convenings", href: "/programs/policy-advocacy#dc-convenings", external: false },
@@ -170,6 +183,7 @@ const policyAdvocacyLinks: NavChildLink[] = [
 
 const navChildrenBySlug: Record<string, NavChildLink[]> = {
   "layoff-support": layoffSupportLinks,
+  "participatory-action-research": participatoryResearchLinks,
   "policy-advocacy": policyAdvocacyLinks,
 };
 

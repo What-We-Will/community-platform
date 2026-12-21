@@ -19,6 +19,18 @@ describe("program pages", () => {
     ]);
   });
 
+  it("links Tech Workers Speak Out and the WARN Layoff Tracker from the Participatory Action Research menu", () => {
+    const research = navProgramLinks.find((link) => link.label === "Participatory Action Research");
+    expect(research?.children).toEqual([
+      { label: "Tech Workers Speak Out", href: "/reports/tech-workers-speak-out.pdf", external: true },
+      { label: "WARN Layoff Tracker", href: "https://warn-tracker.streamlit.app", external: true },
+    ]);
+
+    const page = programPages.find((item) => item.slug === "participatory-action-research");
+    expect(page?.toolLink?.href).toBe("https://warn-tracker.streamlit.app");
+    expect(page?.toolLink?.image.src).toBe("/images/programs/warn-layoff-tracker.webp");
+  });
+
   it("nests Washington D.C. Convenings, California Legislation and Conferences under Policy Advocacy", () => {
     const policy = navProgramLinks.find((link) => link.label === "Policy Advocacy & Public Education");
     expect(policy?.children?.map((link) => link.label)).toEqual([

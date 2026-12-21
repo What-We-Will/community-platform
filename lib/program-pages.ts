@@ -63,6 +63,13 @@ export type ProgramConvening = {
   articles?: ProgramConveningArticle[];
 };
 
+export type ProgramToolLink = {
+  heading: string;
+  description?: string;
+  href: string;
+  image: ProgramImage;
+};
+
 export type ProgramPage = {
   coreProgramId: string;
   slug: string;
@@ -77,6 +84,8 @@ export type ProgramPage = {
   slidesNote?: string;
   resourceEmbed?: ProgramResourceEmbed;
   documentEmbed?: { src: string; title: string };
+  /** External tool shown as a clickable screenshot at the bottom of the page. */
+  toolLink?: ProgramToolLink;
   convenings?: ProgramConvening[];
   /** Draw a divider bar above each section and the "Our Team's Work" block. */
   dividedSections?: boolean;
@@ -292,6 +301,18 @@ export const programPages: ProgramPage[] = [
       afterTitle: "is a project we helped initiate with the Tech Workers Coalition.",
       description:
         "This issue shares stories from organizers doing the daily work of the tech labor movement, and how we keep taking collective action when the industry is built to drain that commitment.",
+    },
+    toolLink: {
+      heading: "WARN Layoff Tracker",
+      description:
+        "PAR Team organizer Josh S-R created this prototype for our WARN Layoff Tracker which compiles sources across various databases and helps integrate this into a more actionable format, for early layoff notifications and outreach planning.",
+      href: "https://warn-tracker.streamlit.app",
+      image: {
+        src: "/images/programs/warn-layoff-tracker.webp",
+        alt: "Screenshot of the WARN Act Layoff Tracker dashboard showing total layoffs, unique companies, and states affected, with filters for states, companies, and date range.",
+        width: 1280,
+        height: 536,
+      },
     },
     sections: [],
   },
