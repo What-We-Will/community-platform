@@ -213,7 +213,7 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://architecturesofchange.xyz" parenContent={<>(<strong>Simone Robutti</strong> & Miho Soon)</>}>Architectures for Change</AllyLink>
           ,{" "}
-          Tech Workers Community Africa
+          <AllyLink href="https://www.techworkercommunityafrica.com">Techworker Community Africa</AllyLink>
           ,{" "}
           <AllyLink href="https://utaw.tech">UTAWK</AllyLink>
           ,{" "}
@@ -237,6 +237,8 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://home.coworker.org">Coworker.org</AllyLink>
           ,{" "}
+          <AllyLink href="https://formation.dev" parenContent={<>(<strong>Michael Novati</strong>)</>}>Formation</AllyLink>
+          ,{" "}
           <AllyLink href="https://evitable.com">Evitable</AllyLink>
           ,{" "}
           <AllyLink href="https://irreplaceable.org">Irreplaceable</AllyLink>
@@ -249,7 +251,7 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://uitcc.org">UITTC</AllyLink>
           , and{" "}
-          <AllyLink href="https://www.nelp.org/explore-the-issues/unemployment-insurance/">NELP UI Movement</AllyLink>
+          <AllyLink href="https://www.nelp.org/explore-the-issues/unemployment-insurance/">NELP UI Movement (Alexa Tapia)</AllyLink>
           .
         </p>
       </div>
