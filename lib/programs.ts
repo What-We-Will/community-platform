@@ -161,7 +161,7 @@ const layoffSupportLinks: NavChildLink[] = [
 const communityJobSupportLinks: NavChildLink[] = [
   { label: "Schedule", href: "/programs/community-job-support#schedule", external: false },
   { label: "Skillshares", href: "/programs/community-job-support#skillshares", external: false },
-  { label: "AI Commons Project", href: "/programs/community-job-support#ai-commons-program", external: false },
+  { label: "AI Commons Project", href: "/programs/community-job-support#ai-commons-project", external: false },
 ];
 
 const participatoryResearchLinks: NavChildLink[] = [
@@ -172,8 +172,8 @@ const participatoryResearchLinks: NavChildLink[] = [
   },
   {
     label: "WARN Layoff Tracker",
-    href: "https://warn-tracker.streamlit.app",
-    external: true,
+    href: "/programs/participatory-action-research#warn-layoff-tracker",
+    external: false,
   },
 ];
 

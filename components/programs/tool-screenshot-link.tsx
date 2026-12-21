@@ -5,7 +5,10 @@ import type { ProgramToolLink } from "@/lib/program-pages";
 export function ToolScreenshotLink({ tool }: { tool: ProgramToolLink }) {
   return (
     <div className="pt-10">
-      <h2 className="font-bebas text-3xl text-dark-blue sm:text-4xl">
+      <h2
+        id={tool.id}
+        className="scroll-mt-24 font-bebas text-3xl text-dark-blue sm:text-4xl"
+      >
         {tool.heading}
       </h2>
       {tool.description && (

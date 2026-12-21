@@ -382,7 +382,19 @@ function ProgramSection({
   return (
     <div className={divided ? dividerClassName : undefined}>
       <h2 id={headingId} className="scroll-mt-24 font-bebas text-3xl text-dark-blue sm:text-4xl">
-        {section.heading}
+        {section.headingHref ? (
+          <a
+            href={section.headingHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline-offset-4 hover:text-primary-orange hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-orange"
+          >
+            {section.heading}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        ) : (
+          section.heading
+        )}
       </h2>
       {section.intro && (
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">
@@ -485,14 +497,14 @@ export function ProgramPageView({
 
   const skillshareVideos = page.skillshareVideos ?? [];
   const aiCommonsIndex = skillshareVideos.length
-    ? page.sections.findIndex((section) => section.heading === "AI Commons Program")
+    ? page.sections.findIndex((section) => section.heading === "AI Commons Project")
     : -1;
   const leadingSections = aiCommonsIndex === -1 ? page.sections : page.sections.slice(0, aiCommonsIndex);
   const trailingSections = aiCommonsIndex === -1 ? [] : page.sections.slice(aiCommonsIndex);
   const showTeamWork =
     program.highlights.length > 0 &&
     page.slug !== "layoff-support" &&
-    !page.sections.some((section) => section.heading === "AI Commons Program");
+    !page.sections.some((section) => section.heading === "AI Commons Project");
 
   return (
     <div className="flex min-h-screen flex-col bg-background">

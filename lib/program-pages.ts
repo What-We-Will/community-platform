@@ -18,6 +18,8 @@ export type ProgramScheduleRow = {
 
 export type ProgramSlideSection = {
   heading: string;
+  /** Makes the heading an external link. */
+  headingHref?: string;
   intro?: string;
   items?: string[];
   schedule?: ProgramScheduleRow[];
@@ -64,6 +66,8 @@ export type ProgramConvening = {
 };
 
 export type ProgramToolLink = {
+  /** Anchor id for the block, so the menu can link to it. */
+  id: string;
   heading: string;
   description?: string;
   href: string;
@@ -149,7 +153,8 @@ export const programPages: ProgramPage[] = [
         ],
       },
       {
-        heading: "AI Commons Program",
+        heading: "AI Commons Project",
+        headingHref: "https://aicommonsproject.org",
         image: slide(
           "/images/programs/ai-commons.webp",
           "AI Commons Program slide describing monthly cash support with the Fund for Guaranteed Income.",
@@ -303,6 +308,7 @@ export const programPages: ProgramPage[] = [
         "This issue shares stories from organizers doing the daily work of the tech labor movement, and how we keep taking collective action when the industry is built to drain that commitment.",
     },
     toolLink: {
+      id: "warn-layoff-tracker",
       heading: "WARN Layoff Tracker",
       description:
         "PAR Team organizer Josh S-R created this prototype for our WARN Layoff Tracker which compiles sources across various databases and helps integrate this into a more actionable format, for early layoff notifications and outreach planning.",
