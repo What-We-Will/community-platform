@@ -51,13 +51,18 @@ export function LeadershipPhotoStrip({ members }: { members: PhotoMember[] }) {
                   type="button"
                   className="group block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-orange"
                 >
-                  <span className="relative block aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted transition-shadow group-hover:shadow-md">
+                  <span className="relative isolate block aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted transition-shadow group-hover:shadow-md">
                     <Image
                       src={profile.image}
                       alt=""
                       fill
-                      className={`object-cover ${profile.imagePosition ?? "object-[center_18%]"}`}
+                      className={`object-cover grayscale transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0 ${profile.imagePosition ?? "object-[center_18%]"}`}
                       sizes="(min-width: 640px) 176px, 160px"
+                    />
+                    {/* Slate-blue tint (the site accent blue): keeps the photo's light and dark, swaps its colour. */}
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute inset-0 bg-accent-blue mix-blend-color transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0"
                     />
                   </span>
                   <span className="mt-2 block text-sm font-semibold text-dark-blue decoration-primary-orange/50 underline-offset-4 group-hover:underline">
