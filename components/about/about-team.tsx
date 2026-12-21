@@ -258,7 +258,7 @@ const CORE_TEAM: TeamMember[] = [
   },
   {
     name: "KC",
-    role: "Interim Board Advisor: Organizing & Policy (cofounder)",
+    role: "Former Co-Director, Interim Board Advisor (cofounder)",
     bio: "",
     profile: {
       name: "Kaitlin",
