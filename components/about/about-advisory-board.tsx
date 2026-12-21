@@ -237,6 +237,10 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://legalaidnyc.org">Legal Aid Society of New York</AllyLink>
           ,{" "}
+          <AllyLink href="https://raisnerroupinian.com">Raisner Roupinian (Jack Raisner)</AllyLink>
+          ,{" "}
+          <AllyLink href="https://altshulerberzon.com">Altshuler Berzon (Connie Chan)</AllyLink>
+          ,{" "}
           <AllyLink href="https://home.coworker.org">Coworker.org</AllyLink>
           ,{" "}
           <AllyLink href="https://formation.dev" parenContent={<>(<strong>Michael Novati</strong>)</>}>Formation</AllyLink>
@@ -253,8 +257,12 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://uitcc.org">UITTC</AllyLink>
           , and{" "}
-          <AllyLink href="https://www.nelp.org/explore-the-issues/unemployment-insurance/">NELP UI Movement (Alexa Tapia)</AllyLink>
+          <AllyLink href="https://www.nelp.org/explore-the-issues/unemployment-insurance/" parenContent={<>(<strong>Alexa Tapia</strong>)</>}>NELP UI Movement</AllyLink>
           .
+        </p>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          Special thanks to Brendan Ballou, founder of the{" "}
+          <AllyLink href="https://publicintegrityproject.org">Public Integrity Project</AllyLink> and former Special Counsel, U.S. Department of Justice, Antitrust Division, who won the fight for workers against Twitter and Elon Musk. We&apos;re grateful for all of your ongoing help and support to workers in our membership.
         </p>
         <ResistFundNote />
       </div>
