@@ -241,6 +241,8 @@ export function AboutAdvisoryBoard() {
           ,{" "}
           <AllyLink href="https://altshulerberzon.com">Altshuler Berzon (Connie Chan)</AllyLink>
           ,{" "}
+          <AllyLink href="https://www.llrlaw.com">Lichten & Liss-Riordan (Shannon Liss-Riordan)</AllyLink>
+          ,{" "}
           <AllyLink href="https://home.coworker.org">Coworker.org</AllyLink>
           ,{" "}
           <AllyLink href="https://formation.dev" parenContent={<>(<strong>Michael Novati</strong>)</>}>Formation</AllyLink>
