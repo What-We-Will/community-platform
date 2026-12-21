@@ -11,6 +11,11 @@ describe("program pages", () => {
     ]);
   });
 
+  it("nests Schedule, Skillshares and AI Commons Project under Community Job Support", () => {
+    const jobs = navProgramLinks.find((link) => link.label === "Community Job Support");
+    expect(jobs?.children?.map((link) => link.label)).toEqual(["Schedule", "Skillshares", "AI Commons Project"]);
+  });
+
   it("nests the layoff guide and mass call under Layoff Support & Organizing", () => {
     const layoff = navProgramLinks.find((link) => link.label === "Layoff Support & Organizing");
     expect(layoff?.children?.map((link) => link.label)).toEqual([

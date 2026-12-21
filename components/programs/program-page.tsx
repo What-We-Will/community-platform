@@ -458,7 +458,7 @@ function SkillshareBand({
   heading?: string;
 }) {
   return (
-    <section className="w-full bg-primary-orange px-4 py-8 text-white sm:px-6 md:py-10">
+    <section id="skillshares" className="w-full scroll-mt-24 bg-primary-orange px-4 py-8 text-white sm:px-6 md:py-10">
       <div className="mx-auto w-full max-w-2xl">
         <h3 className="text-xl font-semibold sm:text-2xl">{heading}</h3>
         <div

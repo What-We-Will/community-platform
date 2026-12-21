@@ -157,6 +157,13 @@ const layoffSupportLinks: NavChildLink[] = [
   },
 ];
 
+// Anchors on the Community Job Support page (section ids; the skillshare video band is "skillshares").
+const communityJobSupportLinks: NavChildLink[] = [
+  { label: "Schedule", href: "/programs/community-job-support#schedule", external: false },
+  { label: "Skillshares", href: "/programs/community-job-support#skillshares", external: false },
+  { label: "AI Commons Project", href: "/programs/community-job-support#ai-commons-program", external: false },
+];
+
 const participatoryResearchLinks: NavChildLink[] = [
   {
     label: "Tech Workers Speak Out",
@@ -182,6 +189,7 @@ const policyAdvocacyLinks: NavChildLink[] = [
 ];
 
 const navChildrenBySlug: Record<string, NavChildLink[]> = {
+  "community-job-support": communityJobSupportLinks,
   "layoff-support": layoffSupportLinks,
   "participatory-action-research": participatoryResearchLinks,
   "policy-advocacy": policyAdvocacyLinks,
