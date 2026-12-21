@@ -241,7 +241,7 @@ const CORE_TEAM: TeamMember[] = [
       image: "/images/team/hope.jpeg",
       paragraphs: [
         "Hope comes from the world of MarTech working as a digital marketer and is reborn as an organizer in the fight against big tech and ongoing layoffs due to investing in data centers.",
-        "In What We Will, Hope is the lead of the media & digital organizing working group and co-lead of the layoff crisis support and organizing working group. She's consulting on building out a new member acquisition program, involving welcome journey campaigns, CRM, and developing Standard Operating Procedures for ongoing communications.",
+        "In What We Will, Hope is the lead of the media & digital organizing working group and co-lead of the layoff crisis support and organizing working group. She's leading the strategy to build out a new member acquisition program, involving welcome journey campaigns, CRM, and developing Standard Operating Procedures for ongoing communications.",
         "Outside of What We Will, she works with local fashion designers in Philadelphia promoting their collections and telling the story of fashion and manufacturing through an exhibit called the Eras of Fashion.",
       ],
     },
