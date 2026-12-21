@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { ImpactReportCta } from "@/components/about/impact-report-cta";
 import { LeadershipBioCard, type LeadershipProfile } from "@/components/about/leadership-bio-card";
+import { hasPhoto, LeadershipPhotoStrip } from "@/components/about/leadership-photo-strip";
 
 type TeamMember = {
   name: string;
@@ -319,7 +320,7 @@ const CORE_TEAM: TeamMember[] = [
   },
   {
     name: "TH",
-    role: "Product Lead for Engineering Platform, Layoff Support & Policy",
+    role: "Co-Founder SuiteEscape. Helping thousands of his colleagues at Oracle after mass layoffs.",
     bio: "",
     profile: {
       name: "Terry Hale",
@@ -469,6 +470,11 @@ export function AboutTeam() {
           <h2 className="font-bebas text-3xl text-dark-blue sm:text-4xl md:text-5xl">
             Leadership Team &amp; Organizers
           </h2>
+          <LeadershipPhotoStrip
+            profiles={CORE_TEAM.flatMap((member) =>
+              member.profile && hasPhoto(member.profile) ? [member.profile] : [],
+            )}
+          />
           <p className="mt-4 max-w-4xl text-xs leading-relaxed text-muted-foreground">
             Click to read bios. Names are displayed as initials to protect the privacy of certain members of our all-volunteer team. We are currently seeking funding to hire full-time staff organizers to help expand our programming and organizing capacity.
           </p>
