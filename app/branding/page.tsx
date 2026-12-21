@@ -39,7 +39,7 @@ export default async function BrandingPage() {
             </div>
             <div className="space-y-2">
               <p className="max-w-full text-sm text-muted-foreground sm:text-base">
-                Our brand is grounded, diverse, and rooted in worker power. 
+                Our brand is grounded, diverse, and rooted in worker power.
                 What We Will bridges past labor movements with the
                 present struggle and future prosperity. Our colors, type, and
                 symbols draw a line from picket signs and union halls to the
@@ -81,7 +81,7 @@ export default async function BrandingPage() {
             </h2>
             <div className="rounded-xl border bg-card p-6 sm:p-8">
               <p className="font-bebas text-2xl tracking-wide text-foreground sm:text-3xl">
-                Our mission is to center humans in the future of work.
+                Our mission is to build people power in the age of AI.
               </p>
               <p className="mt-4 text-sm text-muted-foreground sm:text-base">
                 What We Will is a worker center organizing people across sectors affected by rapid
@@ -245,7 +245,7 @@ export default async function BrandingPage() {
                 </span>{" "}
                 Mutual aid is reciprocal; we build lasting relationships, not
                 one-way service delivery. We support and offer resources to impacted workers,
-                but we also rely on their insight, participation, and solidarity to strengthen 
+                but we also rely on their insight, participation, and solidarity to strengthen
                 the whole community.
               </li>
               <li className="pl-2">
@@ -280,8 +280,8 @@ export default async function BrandingPage() {
                   Pragmatic about technology.
                 </span>{" "}
                 While we highlight and address the disparate impacts of technological change,
-                whether that is economic, humanitarian, or environmental, we do not shame workers for 
-                using AI. We recognize that, for many, these tools are essential to staying employed 
+                whether that is economic, humanitarian, or environmental, we do not shame workers for
+                using AI. We recognize that, for many, these tools are essential to staying employed
                 in their fields.
               </li>
             </ol>
@@ -784,4 +784,3 @@ export default async function BrandingPage() {
     </div>
   );
 }
-

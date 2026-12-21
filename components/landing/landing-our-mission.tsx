@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RotatingMissionPhrase } from "./rotating-mission-phrase";
 
 export function OurMission() {
   return (
@@ -23,8 +24,8 @@ export function OurMission() {
         </p>
       </div>
       <div className="mx-auto max-w-5xl px-4 py-16 md:py-24">
-        <h2 className="text-center mx-auto max-w-3xl text-3xl font-sans font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl">
-          Our mission is to <span className="text-primary-orange">center humans</span>{" "}in the future of work
+        <h2 className="text-center mx-auto max-w-5xl text-3xl font-sans font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl">
+          Our mission is to build<br /><RotatingMissionPhrase />{" "}in the age of AI
         </h2>
         <div className="mt-12 flex flex-col gap-8 md:flex-row md:items-stretch md:gap-0">
           <div className="flex-1 md:pr-8">
