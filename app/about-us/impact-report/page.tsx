@@ -30,7 +30,7 @@ export default async function ImpactReportPage() {
               Annual Impact Report 2026
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-white/90 sm:text-xl">
-              Our 2026 Wins and Milestones, Lessons Learned, and Priorities for 2027
+              Milestones, Wins, and Lessons Learned
             </p>
           </div>
         </section>
