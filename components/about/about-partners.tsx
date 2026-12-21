@@ -41,7 +41,11 @@ export function AboutPartners() {
             ,{" "}
             <PartnerLink href="https://labortechresearchnetwork.org">LaborTech Research Network</PartnerLink>
             ,{" "}
+            <PartnerLink href="https://momentumcommunity.org">Momentum</PartnerLink>
+            ,{" "}
             <PartnerLink href="https://evitable.com">Evitable</PartnerLink>
+            ,{" "}
+            <PartnerLink href="https://athenaforall.org">Athena Coalition</PartnerLink>
             , and{" "}
             <PartnerLink href="https://jwj.org">Jobs with Justice</PartnerLink>
             .

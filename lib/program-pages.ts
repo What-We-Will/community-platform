@@ -20,6 +20,8 @@ export type ProgramSlideSection = {
   heading: string;
   /** Makes the heading an external link. */
   headingHref?: string;
+  /** Makes the section image an external link. */
+  imageHref?: string;
   intro?: string;
   items?: string[];
   schedule?: ProgramScheduleRow[];
@@ -110,6 +112,7 @@ export type ProgramPage = {
   closingHighlight?: string;
 };
 
+const aiCommonsHref = "https://aicommonsproject.org";
 const calendarHref = "https://tinyurl.com/calendarWWW";
 const calendarLink = { label: "Calendar", href: calendarHref };
 
@@ -154,7 +157,8 @@ export const programPages: ProgramPage[] = [
       },
       {
         heading: "AI Commons Project",
-        headingHref: "https://aicommonsproject.org",
+        headingHref: aiCommonsHref,
+        imageHref: aiCommonsHref,
         image: slide(
           "/images/programs/ai-commons.webp",
           "AI Commons Program slide describing monthly cash support with the Fund for Guaranteed Income.",

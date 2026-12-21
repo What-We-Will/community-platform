@@ -43,12 +43,12 @@ const PARTNER_LOGOS = [
     className: "h-20",
   },
   {
-    name: "Evitable",
-    href: "https://evitable.com",
-    src: "evitable.png",
-    width: 190,
-    height: 222,
-    className: "h-14",
+    name: "Momentum",
+    href: "https://momentumcommunity.org",
+    src: "momentum.png",
+    width: 700,
+    height: 158,
+    className: "h-10",
   },
   {
     name: "Public Integrity Project",
@@ -57,6 +57,22 @@ const PARTNER_LOGOS = [
     width: 750,
     height: 247,
     className: "h-14",
+  },
+  {
+    name: "Evitable",
+    href: "https://evitable.com",
+    src: "evitable.png",
+    width: 190,
+    height: 222,
+    className: "h-14",
+  },
+  {
+    name: "Athena Coalition",
+    href: "https://athenaforall.org",
+    src: "athena-coalition.svg",
+    width: 300,
+    height: 260,
+    className: "h-16",
   },
   {
     name: "Jobs with Justice",
@@ -76,28 +92,49 @@ const PARTNER_LOGOS = [
   },
 ] as const;
 
+// Logos per row on wide screens (rows still wrap on narrow ones).
+const LOGO_ROW_SIZES = [5, 4, 2];
+
+const logoRows = LOGO_ROW_SIZES.reduce<{
+  rows: (typeof PARTNER_LOGOS)[number][][];
+  start: number;
+}>(
+  ({ rows, start }, size) => ({
+    rows: [...rows, PARTNER_LOGOS.slice(start, start + size)],
+    start: start + size,
+  }),
+  { rows: [], start: 0 },
+).rows;
+
 export function PartnerLogos() {
   return (
-    <ul className="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-8 border-t border-border pt-10">
-      {PARTNER_LOGOS.map(({ name, href, src, width, height, className }) => (
-        <li key={name}>
-          <Link
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${name} (opens in a new tab)`}
-            className="inline-flex rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-orange"
-          >
-            <Image
-              src={`/images/partners/${src}`}
-              alt=""
-              width={width}
-              height={height}
-              className={`${className} w-auto`}
-            />
-          </Link>
-        </li>
+    <div className="mt-12 space-y-8 border-t border-border pt-10">
+      {logoRows.map((row) => (
+        <ul
+          key={row[0].name}
+          className="flex flex-wrap items-center justify-center gap-x-10 gap-y-8"
+        >
+          {row.map(({ name, href, src, width, height, className }) => (
+            <li key={name}>
+              <Link
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${name} (opens in a new tab)`}
+                className="inline-flex rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-orange"
+              >
+                <Image
+                  src={`/images/partners/${src}`}
+                  alt=""
+                  width={width}
+                  height={height}
+                  className={`${className} w-auto`}
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
       ))}
-    </ul>
+    </div>
   );
 }

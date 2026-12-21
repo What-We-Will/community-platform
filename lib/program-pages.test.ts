@@ -11,6 +11,14 @@ describe("program pages", () => {
     ]);
   });
 
+  it("links the AI Commons Project heading and slide to aicommonsproject.org", () => {
+    const page = programPages.find((item) => item.slug === "community-job-support");
+    const section = page?.sections.find((item) => item.heading === "AI Commons Project");
+
+    expect(section?.headingHref).toBe("https://aicommonsproject.org");
+    expect(section?.imageHref).toBe("https://aicommonsproject.org");
+  });
+
   it("nests Schedule, Skillshares and AI Commons Project under Community Job Support", () => {
     const jobs = navProgramLinks.find((link) => link.label === "Community Job Support");
     expect(jobs?.children?.map((link) => link.label)).toEqual(["Schedule", "Skillshares", "AI Commons Project"]);

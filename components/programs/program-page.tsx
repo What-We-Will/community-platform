@@ -403,7 +403,19 @@ function ProgramSection({
       )}
       {section.image && (
         <div className="mt-6">
-          <SlideImage image={section.image} />
+          {section.imageHref ? (
+            <a
+              href={section.imageHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block rounded-lg transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-orange"
+            >
+              <SlideImage image={section.image} />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : (
+            <SlideImage image={section.image} />
+          )}
         </div>
       )}
       {section.schedule && (
