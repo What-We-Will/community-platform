@@ -19,6 +19,28 @@ describe("program pages", () => {
     ]);
   });
 
+  it("nests Washington D.C. Convenings, California Legislation and Conferences under Policy Advocacy", () => {
+    const policy = navProgramLinks.find((link) => link.label === "Policy Advocacy & Public Education");
+    expect(policy?.children?.map((link) => link.label)).toEqual([
+      "Washington D.C. Convenings",
+      "California Legislation",
+      "Conferences",
+    ]);
+  });
+
+  it("points the Policy Advocacy sub-links at real section headings on the page", () => {
+    const policy = programPages.find((item) => item.slug === "policy-advocacy");
+    const headingIds = policy?.sections.map((section) =>
+      section.heading.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    );
+    const links = navProgramLinks.find((link) => link.label === "Policy Advocacy & Public Education");
+    const anchors = links?.children?.map((link) => link.href.split("#")[1]);
+
+    expect(anchors?.[0]).toBe("dc-convenings"); // id set in components/programs/dc-convenings.tsx
+    expect(headingIds).toContain(anchors?.[1]);
+    expect(headingIds).toContain(anchors?.[2]);
+  });
+
   it("points each program page at an existing front-page program", () => {
     for (const page of programPages) {
       const program = corePrograms.find((item) => item.id === page.coreProgramId);
@@ -215,11 +237,12 @@ describe("program pages", () => {
 
     expect(headings?.indexOf("Conferences")).toBe((headings?.indexOf("Federal Policy 2027") ?? -2) + 1);
     expect(conferences?.paragraphs).toEqual([
-      "We also presented workshops and spoke on panels at the Take Back Tech and Circuit Breakers conferences in 2026.",
+      "We also presented workshops and spoke on panels at the Take Back Tech, Circuit Breakers, and BIEN conferences in 2026.",
     ]);
     expect(conferences?.paragraphLinks).toEqual([
       { label: "Take Back Tech", href: "https://www.takebacktech.com/" },
       { label: "Circuit Breakers", href: "https://techworkerscoalition.org/circuit-breakers/" },
+      { label: "BIEN", href: "https://bien2026.net/" },
     ]);
     expect(conferences?.photos?.map((photo) => photo.src)).toEqual([
       "/images/programs/conference-group-photo.jpg",

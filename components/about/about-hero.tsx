@@ -6,7 +6,7 @@ export function AboutHero() {
           About Us
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-white/90 sm:text-xl">
-          We are a community of tech workers and knowledge workers, organizing
+          We are a national worker center of tech workers and knowledge workers, organizing
           to win an equitable and dignified future of work.
         </p>
         <p className="mt-4 text-sm leading-relaxed text-white/90">

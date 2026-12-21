@@ -142,22 +142,40 @@ export const corePrograms: Program[] = [
   },
 ];
 
-const layoffSupportLinks = [
+type NavChildLink = { label: string; href: string; external: boolean };
+
+const layoffSupportLinks: NavChildLink[] = [
   {
     label: "Layoff Resource Guide",
     href: "/resources/layoff-guide",
-    external: false as const,
+    external: false,
   },
   {
     label: "Mass Call",
     href: "https://movement.wwwrise.org",
-    external: true as const,
+    external: true,
   },
 ];
+
+// Anchors on the Policy page (heading ids are slugs of the section headings).
+const policyAdvocacyLinks: NavChildLink[] = [
+  { label: "Washington D.C. Convenings", href: "/programs/policy-advocacy#dc-convenings", external: false },
+  {
+    label: "California Legislation",
+    href: "/programs/policy-advocacy#2026-california-policy-priorities",
+    external: false,
+  },
+  { label: "Conferences", href: "/programs/policy-advocacy#conferences", external: false },
+];
+
+const navChildrenBySlug: Record<string, NavChildLink[]> = {
+  "layoff-support": layoffSupportLinks,
+  "policy-advocacy": policyAdvocacyLinks,
+};
 
 export const navProgramLinks = programPages.map((page) => ({
   label: page.navLabel,
   href: programPath(page),
   external: false as const,
-  children: page.slug === "layoff-support" ? layoffSupportLinks : undefined,
+  children: navChildrenBySlug[page.slug],
 }));

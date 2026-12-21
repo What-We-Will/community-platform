@@ -380,7 +380,7 @@ function ProgramSection({
 
   return (
     <div className={divided ? dividerClassName : undefined}>
-      <h2 id={headingId} className="font-bebas text-3xl text-dark-blue sm:text-4xl">
+      <h2 id={headingId} className="scroll-mt-24 font-bebas text-3xl text-dark-blue sm:text-4xl">
         {section.heading}
       </h2>
       {section.intro && (

@@ -389,11 +389,12 @@ export const programPages: ProgramPage[] = [
       {
         heading: "Conferences",
         paragraphs: [
-          "We also presented workshops and spoke on panels at the Take Back Tech and Circuit Breakers conferences in 2026.",
+          "We also presented workshops and spoke on panels at the Take Back Tech, Circuit Breakers, and BIEN conferences in 2026.",
         ],
         paragraphLinks: [
           { label: "Take Back Tech", href: "https://www.takebacktech.com/" },
           { label: "Circuit Breakers", href: "https://techworkerscoalition.org/circuit-breakers/" },
+          { label: "BIEN", href: "https://bien2026.net/" },
         ],
         photos: [
           {

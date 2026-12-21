@@ -8,7 +8,7 @@ const linkClassName =
 export function DcConvenings({ convenings }: { convenings: ProgramConvening[] }) {
   return (
     <section aria-labelledby="dc-convenings" className="space-y-8">
-      <h2 id="dc-convenings" className="font-bebas text-3xl text-dark-blue sm:text-4xl">
+      <h2 id="dc-convenings" className="scroll-mt-24 font-bebas text-3xl text-dark-blue sm:text-4xl">
         D.C. Convenings
       </h2>
       {convenings.map((convening) => (
