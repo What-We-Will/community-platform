@@ -49,7 +49,7 @@ export function AboutPartners() {
             .
           </p>
           <p>
-            We are currently entirely volunteer-run and grassroots, seeking support to hire full-time organizers. We&apos;ve accomplished a lot together in one year with only individual donations, and zero sustaining grant funding. Imagine what we can build together if we had more resources.
+            We are currently entirely volunteer-run and grassroots, seeking support to hire full-time organizers, and compensate for a time-banking model of cooperative leadership. We&apos;ve accomplished a lot together in one year with only individual donations, and zero sustaining grant funding. Imagine what we can build together if we had more resources.
           </p>
           <p>
             <strong className="font-semibold text-foreground">
