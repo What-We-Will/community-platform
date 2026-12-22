@@ -59,14 +59,6 @@ const PARTNER_LOGOS = [
     className: "h-14",
   },
   {
-    name: "Evitable",
-    href: "https://evitable.com",
-    src: "evitable.png",
-    width: 190,
-    height: 222,
-    className: "h-14",
-  },
-  {
     name: "Athena Coalition",
     href: "https://athenaforall.org",
     src: "athena-coalition.svg",
@@ -93,7 +85,7 @@ const PARTNER_LOGOS = [
 ] as const;
 
 // Logos per row on wide screens (rows still wrap on narrow ones).
-const LOGO_ROW_SIZES = [5, 4, 2];
+const LOGO_ROW_SIZES = [5, 3, 2];
 
 const logoRows = LOGO_ROW_SIZES.reduce<{
   rows: (typeof PARTNER_LOGOS)[number][][];
