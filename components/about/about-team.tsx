@@ -221,6 +221,15 @@ const CORE_TEAM: TeamMember[] = [
     name: "DH",
     role: "Lead Organizer & Participatory Action Researcher, Governance",
     bio: "",
+    profile: {
+      name: "Dieu",
+      pronouns: "they/he",
+      paragraphs: [
+        "Dieu H. (they/he) contributes across the board at What We Will. Dieu builds and maintains our software platform, co-authored our report on workers' experiences with AI, and led the design of our member-led governance structure. They believe deeply in the power of everyday people organizing for change, and work to align our team on strategy and build capacity while staying true to our mission.",
+        "Dieu has worked as a software engineer in Big Tech and at startups, and wants to use technology to bring people together instead of driving them apart, and to build power for workers and marginalized communities instead of fueling surveillance and exploitation. Before tech, Dieu organized family child care providers with Service Employees International Union (SEIU) and built and led the grassroots collective VietUnity, where members ran a youth leadership program, provided language services and accompaniment to court hearings and ICE check-ins, and halted the deportation orders of Vietnamese immigrants. VietUnity also helped win the return of a Vietnamese American mother who had already been deported to Vietnam, and won County of Santa Clara funding for immigrant legal defense. Dieu has also taught at East Side Union High School District, served as community liaison for the San Jose Vice Mayor, and contributed leadership to multiple local electoral campaigns.",
+        "Dieu grew up in East Side San Jose in a working-class immigrant family and studied Political Science, Labor & Workplace Studies, and Asian American Studies at UCLA. Dieu wears many hats, but is often seen in a duckie beanie. Off the clock, you'll find Dieu cheering on the Warriors and the Valkyries, and coaching youth basketball.",
+      ],
+    },
   },
   {
     name: "DM",
