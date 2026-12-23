@@ -19,11 +19,12 @@ export function AboutOrientation() {
           <br />
           Against A.I. Displacement
         </h2>
-        <div className="-mx-4 mt-8 overflow-hidden border border-border bg-background md:mx-0 md:rounded-lg">
+        {/* Narrow window onto the 16:9 slides, 1.6 slides tall (10:9): all of slide 1 plus slide 2 down through its "Our Mission" title. */}
+        <div className="-mx-4 mt-8 overflow-hidden border border-border bg-background md:mx-auto md:max-w-2xl md:rounded-lg">
           <PdfViewer
             href={SLIDES_HREF}
             title="Member-Led Worker Center slides, updated December 16, 2026"
-            className="h-screen w-full border-0"
+            className="aspect-[10/9] w-full border-0"
           />
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
