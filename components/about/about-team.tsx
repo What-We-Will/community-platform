@@ -289,6 +289,11 @@ const CORE_TEAM: TeamMember[] = [
     },
   },
   {
+    name: "KD",
+    role: "Grantwriter & Policy/Advocacy",
+    bio: "",
+  },
+  {
     name: "MG",
     role: "Researcher / Job Search Council facilitator",
     bio: "",
@@ -354,11 +359,6 @@ const CORE_TEAM: TeamMember[] = [
   {
     name: "TR",
     role: "Lead Organizer - Platform Engineering Team",
-    bio: "",
-  },
-  {
-    name: "WL",
-    role: "Educational Lead, Curriculum Design",
     bio: "",
   },
 ];
