@@ -240,6 +240,15 @@ const CORE_TEAM: TeamMember[] = [
     name: "EOR",
     role: "Lead Community Builder - Engineer / Job Search Council",
     bio: "",
+    profile: {
+      name: "Erin",
+      image: "/images/team/erin.jpg",
+      paragraphs: [
+        "Erin has experience in many different things, of which community management is not one. Upon arriving at WWW, she posted so many annoying Slack messages that she was inadvertently christened with the role. Self-deprecating humor is an important part of her day-to-day life.",
+        "Erin has long been drawn to understanding the impact of economic and public policy on people, particularly immigrants. She moved to Peru to learn Spanish with the goal of advocating for migrant farmworkers, which she went on to do as a paralegal for several years, coordinating outreach across six southern states.",
+        "Most recently, she was a data engineer in the healthcare space but would love to return to nonprofit work. She loves thinking through how systems work, finding ways to improve efficiency, and organizing information. In her personal life, she enjoys photography, knitting, reading, and going down increasingly obscure rabbit holes. Don't break it to her that her beloved cat and dog aren't, in fact, children.",
+      ],
+    },
   },
   {
     name: "HJ",
