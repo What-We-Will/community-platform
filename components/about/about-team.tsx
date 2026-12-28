@@ -3,8 +3,17 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { ImpactReportCta } from "@/components/about/impact-report-cta";
-import { LeadershipBioCard, type LeadershipProfile } from "@/components/about/leadership-bio-card";
-import { hasPhoto, LeadershipPhotoStrip } from "@/components/about/leadership-photo-strip";
+import {
+  LeadershipBioCard,
+  type LeadershipProfile,
+} from "@/components/about/leadership-bio-card";
+import {
+  LeadershipPhotoStrip,
+  photoStripMembers,
+} from "@/components/about/leadership-photo-strip";
+
+// Leadership photo strip order. Brandon stays last, after this list.
+const PHOTO_STRIP_ORDER = ["AT", "HJ", "KC", "SS", "TH", "EOR", "MM", "BB"];
 
 type TeamMember = {
   name: string;
@@ -22,11 +31,13 @@ const WORKING_GROUPS: TeamMember[] = [
     role: "Elected Worker Representatives",
     bio: (
       <>
-        Shaping strategy, programs, partnerships, budgets, and the creation of new working groups.
+        Shaping strategy, programs, partnerships, budgets, and the creation of
+        new working groups.
         <br />
         <br />
         <span className="text-xs">
-          Board members with fiduciary responsibility can take part, but do not make decisions for the collective.
+          Board members with fiduciary responsibility can take part, but do not
+          make decisions for the collective.
         </span>
       </>
     ),
@@ -37,7 +48,9 @@ const WORKING_GROUPS: TeamMember[] = [
     href: "/programs/layoff-support",
     bio: (
       <span className="text-xs">
-        Join to learn organizing skills and movement strategy, support fellow workers facing layoffs, and fight alongside other organizations for worker power and dignity.
+        Join to learn organizing skills and movement strategy, support fellow
+        workers facing layoffs, and fight alongside other organizations for
+        worker power and dignity.
         <br />
         <br />
         <span className="text-[0.625rem]">
@@ -70,7 +83,8 @@ const WORKING_GROUPS: TeamMember[] = [
     href: "/programs/community-job-support",
     bio: (
       <>
-        Community-building, job search support and workshops, mutual aid, remote co-working, games, movies, and fun activities.
+        Community-building, job search support and workshops, mutual aid, remote
+        co-working, games, movies, and fun activities.
         <br />
         <br />
         This is the heart of our community. If you&apos;re newly unemployed,{" "}
@@ -93,9 +107,11 @@ const WORKING_GROUPS: TeamMember[] = [
     bio: (
       <>
         <span className="text-xs">
-        Join the team to practice participatory research skills, and help gather stories, data, and insights from workers to inform our organizing and advocacy.
-        <br />
-        <br />
+          Join the team to practice participatory research skills, and help
+          gather stories, data, and insights from workers to inform our
+          organizing and advocacy.
+          <br />
+          <br />
           In partnership with{" "}
           <Link
             href="https://techequity.us"
@@ -116,10 +132,13 @@ const WORKING_GROUPS: TeamMember[] = [
     href: "/programs/policy-advocacy",
     bio: (
       <span className="text-xs">
-        Join this team to better understand laws and policy proposals that impact workers. Help create public education programs, worker storytelling and media trainings, and virtual events.
+        Join this team to better understand laws and policy proposals that
+        impact workers. Help create public education programs, worker
+        storytelling and media trainings, and virtual events.
         <br />
         <br />
-        Be part of coalitions in CA, NY, and federally, advocating for worker rights and a stronger social safety net.
+        Be part of coalitions in CA, NY, and federally, advocating for worker
+        rights and a stronger social safety net.
       </span>
     ),
   },
@@ -133,7 +152,9 @@ const WORKING_GROUPS: TeamMember[] = [
         <br />
         <br />
         <span className="text-xs">
-          Join to help us build a membership platform and organizing tools that are secure, accessible, and open source. Part of a long-term goal to build a cooperative that can provide paid work to unemployed workers.
+          Join to help us build a membership platform and organizing tools that
+          are secure, accessible, and open source. Part of a long-term goal to
+          build a cooperative that can provide paid work to unemployed workers.
         </span>
       </>
     ),
@@ -144,7 +165,8 @@ const WORKING_GROUPS: TeamMember[] = [
     href: "/news",
     bio: (
       <>
-        Inspire the Gen-Z, Millennial, and Gen-X workers facing layoffs and prolonged unemployment.
+        Inspire the Gen-Z, Millennial, and Gen-X workers facing layoffs and
+        prolonged unemployment.
         <br />
         <br />
         <span className="text-xs">
@@ -162,7 +184,8 @@ const WORKING_GROUPS: TeamMember[] = [
         <br />
         <br />
         <span className="text-xs">
-          Join to help us maintain a cooperative culture of care that ensures safety, accountability, and transparency.
+          Join to help us maintain a cooperative culture of care that ensures
+          safety, accountability, and transparency.
         </span>
       </>
     ),
@@ -206,6 +229,14 @@ const CORE_TEAM: TeamMember[] = [
     name: "BB",
     role: "Community Job Support: Daily Standup, Engineering & Policy",
     bio: "",
+    profile: {
+      name: "Brandon",
+      image: "/images/team/kid.jpg",
+      paragraphs: [
+        'Brandon aka "Kid" studied computer science at the University of Idaho and made a career as a contractor in the aerospace industry, performing Verification & Validation of safety critical software systems for aircraft and spacecraft. He is passionate about quality, safety, and consumer and labor rights, with a special focus on aligning work with the human design.',
+        "Kid hosts the morning daily stand-up and applies his organization skills to keep What We Will organized and on track. He shares critical thoughts and wisdom with the Policy and Advocacy working group, and wrote an op-ed regarding unemployment benefits policy. Kid is also no stranger to the Basic Income community, having hosted a Basic Income Rally in 2021. When between contracts, with no time constraints, Kid travels the world for extended periods. He has been known to do stand-up comedy from time to time and once performed an impromptu comedy show in Victoria Falls, Zimbabwe.",
+      ],
+    },
   },
   {
     name: "CVL",
@@ -282,7 +313,7 @@ const CORE_TEAM: TeamMember[] = [
       name: "Kaitlin",
       image: "/images/team/kaitlin-cort.jpeg",
       paragraphs: [
-        "Kaitlin is a co-founder of What We Will, helping to bring together an amazing team with diverse skills across organizing, research, policy, and engineering. She helps develop strategy and vision, and builds external partnerships, while seeking funding and resources for the organization to continue to grow in capacity. She led organizing campaigns at What We Will with Oracle and Meta, and co-developed the \"basic income experiment\", a cash disbursement program with the Fund for Guaranteed Income. She has also worked on engineering for the platform, and building curriculum that ties together technical skills in the age of AI, with worker organizing training and political activation.",
+        'Kaitlin is a co-founder of What We Will, helping to bring together an amazing team with diverse skills across organizing, research, policy, and engineering. She helps develop strategy and vision, and builds external partnerships, while seeking funding and resources for the organization to continue to grow in capacity. She led organizing campaigns at What We Will with Oracle and Meta, and co-developed the "basic income experiment", a cash disbursement program with the Fund for Guaranteed Income. She has also worked on engineering for the platform, and building curriculum that ties together technical skills in the age of AI, with worker organizing training and political activation.',
         "Kaitlin has 10 years of experience as a software engineer/data scientist and 20+ years experience in immigrant labor organizing and policy work. She led the Basebuilding working group at Tech Workers Coalition, and cofounded Civic Spark, a civic tech worker cooperative in Tulsa, Oklahoma. Prior to tech, she co-founded Red Canary Song, the first solidarity union for immigrant massage workers and sex workers in the U.S., which helped pass two laws in the New York State legislature. Kaitlin trained in informal sector worker center organizing at the Street Vendor Project, and worked on migrant labor rights and policy research for the National Domestic Workers Alliance. She also led the policy media and communication team at NSWP, an international human rights organization, bringing together 100+ sex worker organizations across the world, speaking at the United Nations to win the endorsement of the UNDP, Human Rights Watch, and Amnesty International for the decriminalization and labor rights of sex workers.",
         "Kaitlin served as the Executive Director of the Asian Pacific American Task Force in the New York State Assembly, and led various Asian American community organizations, since co-founding Chinatown Literacy Project in 2004 with Chinatown Youth Initiatives. She has a Master's in Data Science for Public Policy at NYU, and studied Mathematics and Economics at Columbia University, and graduate-level Computer Science with a focus on machine learning infrastructure, cloud cybersecurity, and A.I. research at UPenn and MIT. In her free time, she enjoys reading and reviewing books on GoodReads, planting pollinator-friendly wildflowers, and devoutly seeking out people to have tacos with her on Tuesdays.",
       ],
@@ -394,7 +425,10 @@ function TeamCard({
         />
       )}
       {image && (
-        <div className="relative w-full shrink-0 overflow-hidden" style={{ height: "160px" }}>
+        <div
+          className="relative w-full shrink-0 overflow-hidden"
+          style={{ height: "160px" }}
+        >
           <Image
             src={image}
             alt={name}
@@ -405,15 +439,21 @@ function TeamCard({
           />
         </div>
       )}
-      <div className={`flex min-h-0 min-w-0 flex-1 flex-col p-4 ${href ? "pointer-events-none" : ""}`}>
+      <div
+        className={`flex min-h-0 min-w-0 flex-1 flex-col p-4 ${href ? "pointer-events-none" : ""}`}
+      >
         <h3
           className={`break-words font-semibold text-foreground ${
-            href ? "decoration-primary-orange/50 underline-offset-4 group-hover:underline" : ""
+            href
+              ? "decoration-primary-orange/50 underline-offset-4 group-hover:underline"
+              : ""
           }`}
         >
           {name}
         </h3>
-        <p className="mt-1 break-words text-sm font-medium text-primary-orange">{role}</p>
+        <p className="mt-1 break-words text-sm font-medium text-primary-orange">
+          {role}
+        </p>
         {bio && (
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {bio}
@@ -424,13 +464,23 @@ function TeamCard({
   );
 }
 
-function TeamGrid({ members, showBio = true }: { members: TeamMember[]; showBio?: boolean }) {
+function TeamGrid({
+  members,
+  showBio = true,
+}: {
+  members: TeamMember[];
+  showBio?: boolean;
+}) {
   return (
     <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {members.map((member) => (
         <li key={member.name} className="h-full">
           {member.profile ? (
-            <LeadershipBioCard initials={member.name} role={member.role} profile={member.profile} />
+            <LeadershipBioCard
+              initials={member.name}
+              role={member.role}
+              profile={member.profile}
+            />
           ) : (
             <TeamCard
               name={member.name}
@@ -458,7 +508,10 @@ export function AboutTeam() {
             Workers Collective
           </h2>
           <p className="mx-auto mt-8 max-w-4xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            As a democratic and worker-led organization, we share in distributed decision-making across <b>Working Groups</b> and the <b>Steering Committee</b>, which is elected by the <b>Assembly</b> of all members.
+            As a democratic and worker-led organization, we share in distributed
+            decision-making across <b>Working Groups</b> and the{" "}
+            <b>Steering Committee</b>, which is elected by the <b>Assembly</b>{" "}
+            of all members.
           </p>
           <p className="mx-auto mt-8 max-w-4xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             All members have a vote in our weekly{" "}
@@ -479,9 +532,11 @@ export function AboutTeam() {
             >
               cooperative organization
             </Link>
-            . In the model of sociocracy, we value worker solidarity, mutual aid, and organize to empower leadership by directly impacted workers across diverse experiences and fields.
+            . In the model of sociocracy, we value worker solidarity, mutual
+            aid, and organize to empower leadership by directly impacted workers
+            across diverse experiences and fields.
           </p>
-          <br/>
+          <br />
           <TeamGrid members={WORKING_GROUPS} />
         </div>
 
@@ -490,14 +545,13 @@ export function AboutTeam() {
             Leadership Team &amp; Organizers
           </h2>
           <LeadershipPhotoStrip
-            members={CORE_TEAM.flatMap((member) =>
-              member.profile && hasPhoto(member.profile)
-                ? [{ role: member.role, profile: member.profile }]
-                : [],
-            )}
+            members={photoStripMembers(CORE_TEAM, PHOTO_STRIP_ORDER)}
           />
           <p className="mt-4 max-w-4xl text-xs leading-relaxed text-muted-foreground">
-            Click to read bios. Names are displayed as initials to protect the privacy of certain members of our all-volunteer team. We are currently seeking funding to hire full-time staff organizers to help expand our programming and organizing capacity.
+            Click to read bios. Names are displayed as initials to protect the
+            privacy of certain members of our all-volunteer team. We are
+            currently seeking funding to hire full-time staff organizers to help
+            expand our programming and organizing capacity.
           </p>
           <TeamGrid members={CORE_TEAM} showBio={false} />
         </div>

@@ -27,6 +27,28 @@ export function hasPhoto(profile: LeadershipProfile): profile is PhotoProfile {
   return Boolean(profile.image);
 }
 
+/** Photo strip in `order` (by initials). Anyone with a photo who is not listed follows, in team order. */
+export function photoStripMembers(
+  members: readonly {
+    name: string;
+    role: string;
+    profile?: LeadershipProfile;
+  }[],
+  order: readonly string[] = [],
+): PhotoMember[] {
+  const photos = members.flatMap((member) =>
+    member.profile && hasPhoto(member.profile)
+      ? [{ role: member.role, profile: member.profile, initials: member.name }]
+      : [],
+  );
+  const rank = (initials: string) => {
+    const index = order.indexOf(initials);
+    return index === -1 ? order.length : index;
+  };
+  photos.sort((a, b) => rank(a.initials) - rank(b.initials));
+  return photos.map(({ role, profile }) => ({ role, profile }));
+}
+
 export function LeadershipPhotoStrip({ members }: { members: PhotoMember[] }) {
   if (members.length === 0) return null;
 
