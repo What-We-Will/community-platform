@@ -6,8 +6,9 @@ export function AboutHero() {
           About Us
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-white/90 sm:text-xl">
-          We are a national worker center of tech workers and knowledge workers, organizing
-          to win an equitable and dignified future of work.
+          We are a national worker center for people facing AI-driven job displacement. We organize to
+          build community resilience and the people power to win an equitable and dignified future of
+          work.
         </p>
         <p className="mt-4 text-sm leading-relaxed text-white/90">
           We were formed in November 2025 and launched our first Mass Call on February 2026, with 500+ displaced workers, including laid off workers from Amazon and Washington Post.
